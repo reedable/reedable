@@ -11,5 +11,6 @@ make readable, accessible choices.
 Shared documentation includes [AI account onboarding](docs/onboarding/index.md)
 and the principles of [Decision Ownership](docs/principles/decision_ownership.md),
 [DRY and Single Source of Truth](docs/principles/dry.md),
-[Secure by Default](docs/principles/secure_by_default.md), and
-[Least Visibility](docs/principles/least_visibility.md).
+[Secure by Default](docs/principles/secure_by_default.md),
+[Least Visibility](docs/principles/least_visibility.md), and
+[The User Owns the Data](docs/principles/user_owns_data.md).
