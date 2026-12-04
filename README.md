@@ -13,5 +13,6 @@ and the principles of [Decision Ownership](docs/principles/decision_ownership.md
 [DRY and Single Source of Truth](docs/principles/dry.md),
 [Secure by Default](docs/principles/secure_by_default.md),
 [Least Visibility](docs/principles/least_visibility.md),
-[The User Owns the Data](docs/principles/user_owns_data.md), and
-[User Privacy](docs/principles/user_privacy.md).
+[The User Owns the Data](docs/principles/user_owns_data.md),
+[User Privacy](docs/principles/user_privacy.md), and
+[Accessibility](docs/principles/accessibility.md).
