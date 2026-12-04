@@ -50,7 +50,7 @@ unsupported decision.
   “cheap, no ONNX” and put user-requested refresh and import work in Maintenance.
   The resulting scheduling made the app unusable for days. Changing priorities
   fixed responsiveness without adding capacity. See
-  [Definition of Priority](https://github.com/reedable/xaga/blob/main/docs/principles/definition_of_priority.md).
+  [Definition of Priority](https://github.com/reedable/xaga/blob/4c12e42e8d4e2f732c02b3bbee1b69f6da79f814/docs/architecture/definition_of_priority.md#previous-scheduling-failure).
 - **Repeating a rejected assumption.** Immediately after that correction, the
   assistant again described slow background processing as the main problem,
   repeating the same confusion between throughput and precedence. A correction
