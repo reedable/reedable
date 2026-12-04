@@ -8,4 +8,5 @@ make readable, accessible choices.
 - [Xaga](https://github.com/reedable/xaga) helps readers discover, understand, and connect what they read in a private, local-first library.
 - [lliwio](https://github.com/reedable/lliwio-app) helps creators build color palettes and check combinations against WCAG contrast thresholds.
 
-This repository holds [shared Reedable documentation](docs/onboarding/index.md).
+Shared documentation includes [AI account onboarding](docs/onboarding/index.md)
+and the [Decision Ownership principle](docs/principles/decision_ownership.md).
