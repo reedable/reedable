@@ -9,5 +9,6 @@ make readable, accessible choices.
 - [lliwio](https://github.com/reedable/lliwio-app) helps creators build color palettes and check combinations against WCAG contrast thresholds.
 
 Shared documentation includes [AI account onboarding](docs/onboarding/index.md)
-and the [Decision Ownership](docs/principles/decision_ownership.md) and
-[DRY](docs/principles/dry.md) principles.
+and the principles of [Decision Ownership](docs/principles/decision_ownership.md),
+[DRY](docs/principles/dry.md), and
+[Single Source of Truth](docs/principles/single_source_of_truth.md).
