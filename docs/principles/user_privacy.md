@@ -1,12 +1,13 @@
 # User Privacy
 
-**Minimize what you disclose about the user and the application. Disclose only
-what the task requires, and make every disclosure truthful.**
+**Minimize what the recipient can learn about the user and the application
+while completing the task. Make every disclosure truthful.**
 
-Before sending information, ask what the recipient needs to complete the task.
-Omit optional identifiers, metadata, and signals that reveal the user’s
-activity or let recipients link separate requests. Where a protocol requires
-a disclosure, provide accurate information.
+Before sending information, consider both what you send and what you omit.
+An unusual pattern of omitted fields can help a recipient recognize the
+application or link the user's requests. Judge a change by what the recipient
+can infer from the whole request. Where a protocol requires a disclosure,
+provide accurate information.
 
 If a feature needs to disclose more, explain what will be shared, with whom,
 and why before the user decides. Keep any exception limited to the affected
