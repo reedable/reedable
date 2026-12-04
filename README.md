@@ -1,0 +1,11 @@
+# Reedable
+
+Reedable builds tools that make the web easier to read and understand. Our
+mission is to give people more control over how they read and help creators
+make readable, accessible choices.
+
+- [Reedable Chrome Extension](https://github.com/reedable/reedable-chrome-extension) lets readers adjust text and spacing on web pages.
+- [Xaga](https://github.com/reedable/xaga) helps readers discover, understand, and connect what they read in a private, local-first library.
+- [lliwio](https://github.com/reedable/lliwio-app) helps creators build color palettes and check combinations against WCAG contrast thresholds.
+
+This repository holds [shared Reedable documentation](docs/onboarding/index.md).
