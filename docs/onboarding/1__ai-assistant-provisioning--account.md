@@ -31,6 +31,8 @@ PS1='[%n] %c $ '
 setopt interactive_comments
 export PATH="/opt/homebrew/bin:${PATH}"
 export GPG_TTY=$(tty)
+export VISUAL=vim
+export EDITOR="$VISUAL"
 
 if ! cargo --version >/dev/null 2>&1; then
   rustup default stable
