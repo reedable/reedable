@@ -11,6 +11,8 @@ used by your normal sq commands. The destination holds migration reports
 and recovery files. If it already exists, you can abort or add a new run
 without overwriting previous reports. Choose a location outside repositories
 and synced folders, and separate from Sequoia's data directories.
+Secret keys already present in Sequoia are skipped. Public certificates
+are refreshed so updates such as revocations can be imported.
 Run in an interactive terminal for GnuPG passphrase prompts.
 EOF
 }
@@ -121,24 +123,45 @@ fi
 
 # On secret listings, field 15 is empty for local keys, '#' for stubs,
 # or a token serial number. Normalize local availability to '+'.
+secret_keys="$destination/gnupg-secret-fingerprints.txt"
 awk -F: '
-    $1 == "sec" || $1 == "ssb" { availability = $15; pending = 1; next }
-    $1 == "fpr" && pending {
-        print $10, (availability == "" ? "+" : availability)
-        pending = 0
+    $1 == "sec" || $1 == "ssb" { availability = $15; pending = $1; next }
+    $1 == "fpr" && pending != "" {
+        if (pending == "sec") primary = $10
+        print $10, (availability == "" ? "+" : availability), primary
+        pending = ""
     }
-' "$destination/gnupg-secret-inventory.txt" > "$destination/gnupg-secret-fingerprints.txt"
+' "$destination/gnupg-secret-inventory.txt" > "$secret_keys"
 
-if awk '$2 == "+" { found = 1 } END { exit !found }' \
-    "$destination/gnupg-secret-fingerprints.txt"; then
-    printf 'Exporting local secret keys. GnuPG may prompt for passphrases.\n'
-    gpg --export-secret-keys > "$secret_export"
+# sq's listing identifies each primary key and subkey on a separate line.
+# Verify that its own block has an available softkeys backend entry.
+existing_keys=$(LC_ALL=C sq key list)
+missing_primaries=$(awk '
+    FILENAME == "-" {
+        if ($1 == "-" && $2 ~ /^[[:xdigit:]]+$/ && (length($2) == 40 || length($2) == 64))
+            fingerprint = toupper($2)
+        if ($1 == "-" && $2 ~ /^@softkeys\// && $3 == "available," && fingerprint != "")
+            imported[fingerprint] = 1
+        next
+    }
+    $2 == "+" && !imported[toupper($1)] && !selected[$3]++ { print $3 }
+' - "$secret_keys" <<< "$existing_keys")
+
+if [[ -n "$missing_primaries" ]]; then
+    export_keys=()
+    while IFS= read -r fingerprint; do
+        export_keys+=("$fingerprint")
+    done <<< "$missing_primaries"
+    printf 'Exporting %s key(s) with missing secret material. GnuPG may prompt for passphrases.\n' "${#export_keys[@]}"
+    gpg --export-secret-keys -- "${export_keys[@]}" > "$secret_export"
     if [[ ! -s "$secret_export" ]]; then
         printf 'GnuPG produced an empty secret export despite listing local keys.\n' >&2
         exit 1
     fi
     sq key import "$secret_export"
     cleanup
+else
+    printf 'No missing local secret keys to import.\n'
 fi
 
 sq key list > "$destination/sequoia-keys.txt"
