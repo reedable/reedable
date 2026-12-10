@@ -11,7 +11,7 @@ description: Verify an active development story against its acceptance criteria 
    `<category>/<slug>`.
    Ask if the story or its implementation scope is ambiguous.
 2. Read the story, project instructions, and
-   [shared verification guidance](../../../../docs/verification.md).
+   [shared verification guidance](../../../../docs/development/verification.md).
    Map the acceptance criteria to evidence and choose the project's checks
    for the final changes.
 3. Run the checks available in the current environment. Record the commit and
@@ -20,7 +20,7 @@ description: Verify an active development story against its acceptance criteria 
 4. Report which criteria and checks passed, failed, or remain outstanding. A
    required failure or missing result keeps the story active. For checks that
    need another environment, follow the project's handoff procedure and the
-   [shared verification handoff](../../../../docs/story-workflow.md#verification-handoff)
+   [shared verification handoff](../../../../docs/development/story-workflow.md#verification-handoff)
    where the project adopts it. Follow its authorization, signing, and
    publishing rules. Pause and ask the
    human operator if a required GPG key is locked or required GitHub access

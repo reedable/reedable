@@ -7,7 +7,7 @@ description: Claim a development story and prepare its branch-named Git worktree
 
 Keep the shared stories checkout on `main`. Resolve the implementation layout
 for each repository from the project instructions and its Git worktree list.
-Read and follow the [Git worktree conventions](../../../../docs/git-worktrees.md).
+Read and follow the [Git worktree conventions](../../../../docs/git/git-worktrees.md).
 
 1. Read the project instructions in the stories repository. Before selecting
    or claiming a story, run `git pull --ff-only origin main` from that

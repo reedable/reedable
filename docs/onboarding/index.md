@@ -9,4 +9,4 @@ These guides are for human operators provisioning AI assistant accounts. AI sess
 
 5. [Codex CLI](5__ai-assistant-provisioning--codex.md)
 
-For SSH signing setup, see [post-quantum Git commit signing with OpenSSH](../openssh-git-commit-signing.md).
+For SSH signing setup, see [post-quantum Git commit signing with OpenSSH](../git/openssh-git-commit-signing.md).

@@ -18,7 +18,7 @@ description: Verify story changes, commit and push them, and open a pull request
    eligibility and approval rules permit it. Identify any reason to leave
    auto-merge off.
 3. In each affected repository, commit only the story's changes, follow the
-   [Git commit signing rule](../../../../docs/git-signing.md), and verify
+   [Git commit signing rule](../../../../docs/git/git-signing.md), and verify
    signatures before pushing.
    Push the implementation branch and open or reuse its PR with the planned
    draft or ready status. Enable auto-merge for every eligible PR.

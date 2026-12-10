@@ -19,7 +19,7 @@ Broaden verification when affected dependencies, failures, or unresolved
 uncertainty provide a concrete reason. Run the full suite when the affected
 work or an applicable requirement calls for it.
 
-Follow the [formatting conventions](formatting.md) and the
+Follow the [formatting conventions](../code/formatting.md) and the
 [verification handoff](story-workflow.md#verification-handoff) if a required
 check needs another environment.
 

@@ -76,7 +76,7 @@ Keep transient tasks focused on remaining work. Do not include completed-work su
 
 Use `<state>/<category>/<story-slug>.md` for the story and
 `<category>/<story-slug>` for its Git branch. Follow the shared
-[Git worktree conventions](git-worktrees.md) when choosing the checkout path.
+[Git worktree conventions](../git/git-worktrees.md) when choosing the checkout path.
 
 Use kebab case within the slug. Closely related stories can use a shared
 `<group-slug>--<part-slug>` to sort together. Choose one category per story.
@@ -107,7 +107,7 @@ conventions. Verify relevant claims against code. Resolve concrete blockers
 before declaring the story ready. When a decision belongs to the user, explain
 the evidence and options.
 
-Use [review-story-readiness](../skills/stories/review-story-readiness/SKILL.md)
+Use [review-story-readiness](../../skills/stories/review-story-readiness/SKILL.md)
 for a requested independent review.
 
 ## Verification handoff

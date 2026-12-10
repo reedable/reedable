@@ -1,6 +1,6 @@
 # Code visibility
 
-Apply [Least Visibility](principles/least_visibility.md) to Rust and TypeScript.
+Apply [Least Visibility](../principles/least_visibility.md) to Rust and TypeScript.
 
 ## Why narrow visibility matters
 

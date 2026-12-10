@@ -16,7 +16,7 @@ description: Have a fresh independent agent assess a development story's readine
    suspected findings out of the prompt. Use a fresh reviewer for a requested
    re-review as well.
 3. Ask the reviewer to assess the project's readiness criteria, including
-   [shared readiness guidance](../../../docs/story-workflow.md#story-readiness)
+   [shared readiness guidance](../../../docs/development/story-workflow.md#story-readiness)
    where the project adopts it. Ask for a verdict supported by file and line
    references, with concrete blockers distinguished from optional
    improvements. Keep the review read-only.
