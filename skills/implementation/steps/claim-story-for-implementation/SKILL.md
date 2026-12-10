@@ -5,6 +5,8 @@ description: Claim a development story and prepare its branch-named Git worktree
 
 # Claim Story for Implementation
 
+Before following this skill, read and follow the [Assistant role](../../../../docs/assistant-role.md).
+
 Keep the shared stories checkout on `main`. Resolve the implementation layout
 for each repository from the project instructions and its Git worktree list.
 Read and follow the [Git worktree conventions](../../../../docs/git/git-worktrees.md).
@@ -16,8 +18,13 @@ Read and follow the [Git worktree conventions](../../../../docs/git/git-worktree
    legacy files named `spike__*.md`. If the user explicitly selects a spike, use
    it. If there is no eligible story to pick or the user has neither selected a story nor asked
    you to choose, ask which story to start. Identify the implementation
-   repositories from the story and project instructions. Ask if the mapping is
-   ambiguous.
+   repositories from the story and project instructions. Read each affected
+   repository's applicable workflow and determine the exact implementation
+   branch and base ref before claiming the story. Apply shared story naming
+   conventions only where the project adopts them. If the workflow, repository
+   mapping, branch name, or base ref cannot be determined, or the instructions
+   conflict, ask the user to resolve the uncertainty and wait before claiming
+   the story or creating any branch or worktree.
 2. Claim the story before creating any implementation branch or worktree.
    In `<project>-stories/`, move the story from available or ready to active
    using the project's documented mechanism, preserving the category path. Complete any
@@ -35,10 +42,10 @@ Read and follow the [Git worktree conventions](../../../../docs/git/git-worktree
    and create implementation branches or worktrees only after verifying the
    claim.
 
-3. Derive the branch name using the story guide. Keep the existing branch name
-   for any already claimed legacy story. Before creating a new implementation
-   branch, pull its project's documented base branch with a fast-forward-only
-   pull from the base checkout. For `origin/main`, run
+3. Use the branch name resolved in step 1. Preserve existing names for
+   claimed legacy stories when the project workflow requires it. Before
+   creating a new implementation branch, run a fast-forward-only pull from
+   the checkout for the base branch resolved in step 1. For `origin/main`, run
    `git pull --ff-only origin main` from the `main` checkout. If the pull fails,
    preserve local work and report the blocker before creating the branch.
    Create the linked worktree from the refreshed upstream base ref. If the

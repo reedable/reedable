@@ -5,6 +5,8 @@ description: Create, rescan, or open a VS Code multi-root workspace for the chec
 
 # Open in VS Code workspace
 
+Before following this skill, read and follow the [Assistant role](../../docs/assistant-role.md).
+
 1. Resolve the full story branch from the request, the active story's project
    guide, or the current story worktree. Prefer an explicit branch. If multiple
    active stories could match, ask which story. Identify the directory that

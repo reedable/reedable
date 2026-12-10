@@ -5,11 +5,13 @@ description: Verify an active development story against its acceptance criteria 
 
 # Verify Implementation
 
+Before following this skill, read and follow the [Assistant role](../../../../docs/assistant-role.md).
+
 1. Identify the active story and every implementation worktree it affects. Use
-   the branch naming rule in the story guide and the checked-out branches to confirm
-   the match. For a story at `active/<category>/<slug>.md`, match
-   `<category>/<slug>`.
-   Ask if the story or its implementation scope is ambiguous.
+   the branch naming rules in the applicable project workflow and the
+   checked-out branches to confirm the match. Apply shared story naming
+   conventions only where the project adopts them. If the workflow, story, or
+   implementation scope is unclear, ask the user and wait before proceeding.
 2. Read the story, project instructions, and
    [shared verification guidance](../../../../docs/development/verification.md).
    Map the acceptance criteria to evidence and choose the project's checks
