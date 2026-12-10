@@ -1,0 +1,4 @@
+interface:
+  display_name: "Close Story"
+  short_description: "Close a delivered story in the stories repository"
+  default_prompt: "Use $close-story to verify closure requirements and close the delivered story in the stories repository."

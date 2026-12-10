@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Story Readiness"
+  short_description: "Get an independent story readiness review"
+  default_prompt: "Use $review-story-readiness to have an independent agent assess whether this story is ready to implement."

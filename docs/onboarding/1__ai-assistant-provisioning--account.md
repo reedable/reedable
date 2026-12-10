@@ -62,7 +62,7 @@ cat ~/.ssh/id_ed25519.pub
 
 **Step 7:** Add the public key at [GitHub SSH keys](https://github.com/settings/keys). Choose **New SSH key**, title it `alpha`, select **Authentication Key**, paste the key, and click **Add SSH key**.
 
-**Step 8:** Create bare repositories and linked `main` worktrees for Xaga, Reedable, and the shared skills. Run these commands from the AI assistant's account.
+**Step 8:** Create bare repositories and linked `main` worktrees for Xaga and Reedable. Run these commands from the AI assistant's account.
 
 ```sh
 mkdir -p "$HOME/Development"
@@ -77,7 +77,6 @@ clone_worktree_repo() {
 
 clone_worktree_repo xaga
 clone_worktree_repo reedable
-clone_worktree_repo reedable-skills
 ```
 
 `<repository>/.git` holds the shared Git data. Do development work from the linked `<repository>/main` checkout or from a worktree for your branch.

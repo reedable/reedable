@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sweep Dead Code"
+  short_description: "Find unused code and overly broad visibility"
+  default_prompt: "Use $sweep-dead-code to audit this repository for unused code and unnecessarily broad visibility."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Start Story Implementation"
+  short_description: "Implement a story through opening its PR"
+  default_prompt: "Use $start-story-implementation to claim the specified story, implement it, and open its pull request."
