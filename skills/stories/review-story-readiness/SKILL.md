@@ -15,11 +15,11 @@ description: Have a fresh independent agent assess a development story's readine
    its evidence directly. Keep author conclusions, earlier verdicts, and
    suspected findings out of the prompt. Use a fresh reviewer for a requested
    re-review as well.
-3. Ask the reviewer to check for unresolved decisions, contradictions, missing
-   acceptance criteria, unsupported scope, and conflicts with project rules.
-   Ask for a readiness verdict supported by file and line references, with
-   concrete blockers distinguished from optional improvements. Keep the
-   review read-only.
+3. Ask the reviewer to assess the project's readiness criteria, including
+   [shared readiness guidance](../../../docs/story-workflow.md#story-readiness)
+   where the project adopts it. Ask for a verdict supported by file and line
+   references, with concrete blockers distinguished from optional
+   improvements. Keep the review read-only.
 4. Wait for the independent verdict and report it to the user. If delegation
    is unavailable, report that the independent review could not run. Keep the
    review results in the work report. Changes to the story or its status

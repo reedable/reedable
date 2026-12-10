@@ -9,7 +9,18 @@ make readable, accessible choices.
 - [lliwio](https://github.com/reedable/lliwio-app) helps creators build color palettes and check combinations against WCAG contrast thresholds.
 
 Shared documentation includes [AI account onboarding](docs/onboarding/index.md),
+[Git commit signing](docs/git-signing.md),
 [Git worktree conventions](docs/git-worktrees.md),
+[story workflow](docs/story-workflow.md),
+[documentation](docs/documentation.md),
+[writing style](docs/writing-style.md),
+[automated testing](docs/automated-testing.md),
+[verification](docs/verification.md),
+[formatting](docs/formatting.md),
+[naming vocabulary](docs/naming-vocabulary.md),
+[motion](docs/motion.md),
+[UI scaling](docs/ui-scaling.md),
+[code visibility](docs/code-visibility.md),
 [post-quantum Git commit signing with OpenSSH](docs/openssh-git-commit-signing.md),
 and the principles of [Decision Ownership](docs/principles/decision_ownership.md),
 [DRY and Single Source of Truth](docs/principles/dry.md),
