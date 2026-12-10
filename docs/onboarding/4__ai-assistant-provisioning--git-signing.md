@@ -81,7 +81,7 @@ effective path. Existing repositories and future clones use the account setting
 by default. A repository can override it through its own Git configuration.
 Pull updates in the `reedable/main` worktree to update the hooks.
 
-Before a push, the shared hook checks the signatures of commits you are
-introducing to the destination. It uses your Git signature verification
-settings. If the hook reports an unsigned commit, recreate that commit with a
-valid signature and retry the push.
+Before a push, the shared hook checks that each commit you introduce has a
+signature. The destination verifies signatures under its own rules. If the
+hook reports an unsigned commit, recreate it with a valid signature and retry
+the push.
