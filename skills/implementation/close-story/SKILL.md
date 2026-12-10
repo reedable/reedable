@@ -5,6 +5,8 @@ description: Close a delivered story in the project's stories repository after i
 
 # Close Story
 
+Before following this skill, read and follow the [Assistant role](../../../docs/assistant-role.md).
+
 1. Identify the active story and its delivery PRs. Confirm the project's
    closure criteria against the published changes, including merge status when
    required and any outstanding verification. If the criteria are still

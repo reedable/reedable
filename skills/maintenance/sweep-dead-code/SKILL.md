@@ -5,6 +5,8 @@ description: Audit a repository for unused code and unnecessarily broad visibili
 
 # Dead-code sweep
 
+Before following this skill, read and follow the [Assistant role](../../../docs/assistant-role.md).
+
 Identify the repository and selected scope. Read its instructions, visibility
 rules, and verification requirements. Use the project's configured unused-code
 tools where available. Include exposed symbols that those tools or compiler

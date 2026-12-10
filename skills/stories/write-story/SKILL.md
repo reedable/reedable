@@ -5,6 +5,8 @@ description: Draft or update a development story from an idea, request, or exist
 
 # Write Story
 
+Before following this skill, read and follow the [Assistant role](../../../docs/assistant-role.md).
+
 1. Identify the target project and its stories repository. Read the story
    guide and relevant project instructions before drafting. Follow the
    [shared story workflow](../../../docs/development/story-workflow.md) where the project

@@ -5,6 +5,8 @@ description: Have a fresh independent agent assess a development story's readine
 
 # Review Story Readiness
 
+Before following this skill, read and follow the [Assistant role](../../../docs/assistant-role.md).
+
 1. Identify the story, its stories repository, and the project it affects.
    Read the applicable story guide and repository instructions. Ask if the
    review target is ambiguous.

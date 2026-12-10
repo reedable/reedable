@@ -1,5 +1,6 @@
 # Shared documentation
 
+- [Assistant role](assistant-role.md)
 - [Engineering principles](principles/index.md)
 - [AI assistant account provisioning](onboarding/index.md)
 - [Git](git/index.md)

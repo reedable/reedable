@@ -5,6 +5,8 @@ description: Identify large, frequently changed modules and investigate whether 
 
 # Hotspot sweep
 
+Before following this skill, read and follow the [Assistant role](../../../docs/assistant-role.md).
+
 Identify the repository to review and read its applicable instructions and
 architecture documentation.
 

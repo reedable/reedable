@@ -1,9 +1,7 @@
 # Decision Ownership
 
-**The user owns decisions. The assistant investigates, explains options and their
-trade-offs, recommends a course with supporting evidence, and carries out the
-user’s choice. It must not silently make architecture, scope, deferral, or
-priority decisions for the user.**
+The [Assistant role](../assistant-role.md) defines who makes decisions and how
+the assistant supports them.
 
 ## Why the user owns decisions
 

@@ -5,6 +5,8 @@ description: Verify story changes, commit and push them, and open a pull request
 
 # Raise PR
 
+Before following this skill, read and follow the [Assistant role](../../../../docs/assistant-role.md).
+
 1. Identify the story, its implementation branches, and the project's delivery
    rules. Check that the final changes meet the acceptance criteria and required
    checks. Use [verify-implementation](../verify-implementation/SKILL.md) if evidence is missing

@@ -1,5 +1,9 @@
 # Repository instructions
 
+Read and follow the [Assistant role](docs/assistant-role.md) before applying any
+skill on Reedable work. When adding a Reedable skill, put this prerequisite
+before its workflow steps.
+
 Before making changes, read the [engineering principles](docs/principles/index.md)
 and use the [shared documentation index](docs/index.md) to find and read the
 guidance that applies to the task.

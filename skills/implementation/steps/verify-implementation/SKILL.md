@@ -5,6 +5,8 @@ description: Verify an active development story against its acceptance criteria 
 
 # Verify Implementation
 
+Before following this skill, read and follow the [Assistant role](../../../../docs/assistant-role.md).
+
 1. Identify the active story and every implementation worktree it affects. Use
    the branch naming rule in the story guide and the checked-out branches to confirm
    the match. For a story at `active/<category>/<slug>.md`, match

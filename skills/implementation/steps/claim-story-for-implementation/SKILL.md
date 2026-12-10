@@ -5,6 +5,8 @@ description: Claim a development story and prepare its branch-named Git worktree
 
 # Claim Story for Implementation
 
+Before following this skill, read and follow the [Assistant role](../../../../docs/assistant-role.md).
+
 Keep the shared stories checkout on `main`. Resolve the implementation layout
 for each repository from the project instructions and its Git worktree list.
 Read and follow the [Git worktree conventions](../../../../docs/git/git-worktrees.md).
