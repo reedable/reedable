@@ -15,3 +15,5 @@ guidance that applies to the task.
 
 Keep shared rules in their linked documents so project guidance and skills can
 refer to the same source.
+
+Maintain Reedable skills and their supporting files in [skills/](skills/).
