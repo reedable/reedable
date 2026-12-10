@@ -55,3 +55,7 @@ Read and follow the [Git worktree conventions](../../../../docs/git/git-worktree
    session title to the exact branch name. If the session cannot be renamed
    from the current interface, report the exact title to use. Report the
    selected story, verified claim status, and the implementation paths.
+5. If this run created an implementation branch, use
+   [open-in-vscode-workspace](../../../open-in-vscode-workspace/SKILL.md) for
+   each new branch name after step 4 verifies its worktrees. If the workspace
+   cannot be created or opened, report the failure and continue.
