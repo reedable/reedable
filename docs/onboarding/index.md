@@ -7,6 +7,11 @@ These guides are for human operators provisioning AI assistant accounts. AI sess
 3. [GPG backup and transfer](3__ai-assistant-provisioning--gpg-transfer.md)
 4. [Git signing](4__ai-assistant-provisioning--git-signing.md)
 
-5. [Codex CLI](5__ai-assistant-provisioning--codex.md)
+## AI coding tools
+
+Set up either tool, both, or neither.
+
+- [Codex CLI](5__ai-assistant-provisioning--codex.md)
+- [Claude Code](6__ai-assistant-provisioning--claude-code.md)
 
 For SSH signing setup, see [post-quantum Git commit signing with OpenSSH](../git/openssh-git-commit-signing.md).
