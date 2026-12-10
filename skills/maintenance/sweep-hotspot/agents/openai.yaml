@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sweep Hotspots"
+  short_description: "Investigate large, frequently changed modules"
+  default_prompt: "Use $sweep-hotspot to identify large, frequently changed modules and investigate whether their responsibilities have grown."

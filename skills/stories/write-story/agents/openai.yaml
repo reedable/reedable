@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Story"
+  short_description: "Draft or update a project story"
+  default_prompt: "Use $write-story to turn this request into a story in the appropriate project."

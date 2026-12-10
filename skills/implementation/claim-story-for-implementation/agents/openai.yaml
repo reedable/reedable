@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claim Story for Implementation"
+  short_description: "Claim a story and prepare its worktrees"
+  default_prompt: "Use $claim-story-for-implementation to claim the specified story and prepare its worktrees."
