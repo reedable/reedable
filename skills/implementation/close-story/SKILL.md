@@ -17,12 +17,19 @@ description: Close a delivered story in the project's stories repository after i
    work. Remove the section if it has no remaining content.
 3. Close the story using the procedure in the story guide. Publish and verify
    the change in the stories repository.
-4. After verifying closure, remove the story's linked worktree and delete its
-   local implementation branch. Confirm the worktree is clean, including
-   untracked files, and all work on the branch was delivered. Use
-   `git worktree remove` and `git branch -d` without force. If either refuses,
-   preserve the affected worktree or branch and report what remains.
-5. Report the closure and cleanup status and link to the implementation PRs.
+4. After verifying closure, fetch the project's integration branch in each
+   affected repository. Confirm the local integration checkout (usually
+   `main`) is clean, including untracked files, and fast-forward it to the
+   fetched ref with `git merge --ff-only`. Verify the local tip matches the
+   fetched tip. If the checkout is dirty or its tip cannot match the fetched
+   tip by fast-forward, keep that repository's implementation worktree and
+   branch and report the blocker. Continue cleanup where possible.
+5. Confirm the story worktree is clean, including untracked files, and all
+   work on the branch was delivered. Remove the worktree with
+   `git worktree remove` and delete the local branch with `git branch -d`.
+   If either refuses, preserve the affected worktree or branch and report
+   what remains.
+6. Report the closure and cleanup status and link to the implementation PRs.
 
 If a required GPG key is locked or GitHub access is unavailable, pause the
 blocked operation and ask the user for the help needed to resume. Reuse
