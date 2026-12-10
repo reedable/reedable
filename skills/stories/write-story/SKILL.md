@@ -7,7 +7,7 @@ description: Draft or update a development story from an idea, request, or exist
 
 1. Identify the target project and its stories repository. Read the story
    guide and relevant project instructions before drafting. Follow the
-   [shared story workflow](../../../docs/story-workflow.md) where the project
+   [shared story workflow](../../../docs/development/story-workflow.md) where the project
    adopts it, along with its project-specific rules.
    If the stories repository or its guide is ambiguous, ask where to write the story.
 2. Search the stories repository for existing stories and ideas about the same work. Update
