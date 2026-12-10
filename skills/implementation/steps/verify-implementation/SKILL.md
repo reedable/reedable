@@ -1,9 +1,9 @@
 ---
-name: verify-story-implementation
+name: verify-implementation
 description: Verify an active development story against its acceptance criteria and project completion requirements. Use to check readiness to close or prepare a verification handoff.
 ---
 
-# Verify Story Implementation
+# Verify Implementation
 
 1. Identify the active story and every implementation worktree it affects. Use
    the branch naming rule in the story guide and the checked-out branches to confirm

@@ -32,4 +32,4 @@ ln -s ../../reedable/main/skills .agents/skills/reedable-skills
 ```
 
 Start a new Codex session from the workspace and type `$` to confirm that
-`start-story-implementation` appears in the skill picker.
+`implement` appears in the skill picker.

@@ -7,7 +7,7 @@ description: Verify story changes, commit and push them, and open a pull request
 
 1. Identify the story, its implementation branches, and the project's delivery
    rules. Check that the final changes meet the acceptance criteria and required
-   checks. Use [verify-story-implementation](../verify-story-implementation/SKILL.md) if evidence is missing
+   checks. Use [verify-implementation](../verify-implementation/SKILL.md) if evidence is missing
    or stale. Follow the project's verification handoff rules when a check needs
    another environment.
 2. In each affected repository, commit only the story's changes, follow the
@@ -19,7 +19,7 @@ description: Verify story changes, commit and push them, and open a pull request
    eligibility and approval rules.
 3. Report the commits, PR links, and any outstanding checks. End delivery once
    the PRs are open and configured. Use
-   [close-story](../close-story/SKILL.md) when the user asks to close the story.
+   [close-story](../../close-story/SKILL.md) when the user asks to close the story.
 
 If a required GPG key is locked or GitHub access is unavailable, pause the
 blocked operation and ask the user for the help needed to resume. Reuse

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Verify Story Implementation"
-  short_description: "Verify a story against its completion requirements"
-  default_prompt: "Use $verify-story-implementation to verify the active story and report its readiness to close."
