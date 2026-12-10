@@ -29,7 +29,13 @@ description: Close a delivered story in the project's stories repository after i
    `git worktree remove` and delete the local branch with `git branch -d`.
    If either refuses, preserve the affected worktree or branch and report
    what remains.
-6. Report the closure and cleanup status and link to the implementation PRs.
+6. Once all of the story's implementation worktrees are gone, remove its
+   generated VS Code workspace if it only points to those worktrees. Look for
+   `.workspace/<full-branch-name>.code-workspace` under the shared repository
+   checkout directory. Preserve workspaces that still reference an existing
+   checkout or whose ownership is unclear. Remove empty branch directories
+   under `.workspace/` with `rmdir`.
+7. Report the closure and cleanup status and link to the implementation PRs.
 
 If a required GPG key is locked or GitHub access is unavailable, pause the
 blocked operation and ask the user for the help needed to resume. Reuse
