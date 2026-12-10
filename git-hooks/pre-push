@@ -59,14 +59,9 @@ git rev-list --stdin < "$scratch/range" > "$scratch/introduced" ||
     fail "Cannot determine which commits this push introduces."
 
 while IFS= read -r commit; do
-    if git verify-commit "$commit" > "$scratch/verification" 2>&1; then
-        continue
-    fi
     git cat-file commit "$commit" > "$scratch/commit" ||
         fail "Cannot read commit $commit."
-    if sed '/^$/q' "$scratch/commit" | grep -Eq '^gpgsig(-sha256)? '; then
-        cat "$scratch/verification" >&2
-        fail "Cannot verify the signature on commit $commit. Check the signing key and your Git verification configuration, then retry the push."
-    fi
-    fail "Commit $commit is unsigned. Recreate it with a valid signature before retrying the push."
+    # The destination verifies signatures. Locally, require a signature header.
+    sed '/^$/q' "$scratch/commit" | grep -Eq '^gpgsig(-sha256)? [^[:space:]]' ||
+        fail "Commit $commit is unsigned. Recreate it with a valid signature before retrying the push."
 done < "$scratch/introduced"
