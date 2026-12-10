@@ -7,13 +7,7 @@ description: Claim a development story and prepare its branch-named Git worktree
 
 Keep the shared stories checkout on `main`. Resolve the implementation layout
 for each repository from the project instructions and its Git worktree list.
-Use the existing layout so new story worktrees live alongside their peers.
-
-- For a bare repository at `<repo>/.git` with linked worktrees under `<repo>/`,
-  create the story worktree at `<repo>/<branch>/`. Use the bare repository for
-  shared Git operations and the linked main checkout for main-branch edits.
-- For a regular repository at `<repo>/` with sibling worktrees, create the
-  story worktree at `<repo>-worktree/<branch>/`.
+Read and follow the [Git worktree conventions](../../../../docs/git-worktrees.md).
 
 1. Read the project instructions in `<project>-stories/` and use the selected
    Markdown story. When asked to pick a story, follow the project's priority
@@ -36,10 +30,9 @@ Use the existing layout so new story worktrees live alongside their peers.
    for confirmation before retrying the signed commit. Keep signing enabled
    and create implementation branches or worktrees only after verifying the
    claim.
-3. Derive the branch name using the story guide. For
-   `active/<category>/<slug>.md`, use `<category>/<slug>` and preserve the slash
-   in the worktree path. For already claimed legacy stories, keep their
-   existing branch names. In each affected repository, create a linked
+
+3. Derive the branch name using the story guide. Keep the existing branch name
+   for any already claimed legacy story. In each affected repository, create a linked
    worktree from the project's documented base ref. If the branch or path already
    exists, inspect it and reuse it only if it matches the intended repository
    and branch. Preserve existing work.
