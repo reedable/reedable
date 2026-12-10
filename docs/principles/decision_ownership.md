@@ -44,6 +44,13 @@ unsupported decision.
 - Revisit a settled decision only with new evidence or a new requirement.
   Explain the alternatives and consequences; the user still makes the decision.
 
+## Scheduling priority
+
+Priority determines which competing work receives a resource first. Assign it
+by importance and urgency. Ask who needs the result and how soon they need it.
+The same action can have a different priority when another caller initiates
+it. Work type, size, cost, and effort are separate considerations.
+
 ## Previous failures this rule addresses
 
 - **Assigning priority by cost.** An assistant described Interactive work as

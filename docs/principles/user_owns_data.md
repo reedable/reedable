@@ -8,3 +8,7 @@ Project terminology governs code, documentation, and interface copy. User
 labels and values keep the meaning and spelling the user chose. A system can
 derive a lookup key or display view for a specific purpose while preserving
 the saved value.
+
+Get an explicit user decision before introducing Unicode normalization for
+saved user-owned data. A derived lookup key may use its own normalization
+without changing the saved value.

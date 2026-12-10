@@ -77,3 +77,13 @@ existing label already conforms.
   next step. Describe observed failure without guessing its cause or blaming the
   user or website. “We can’t find this topic” does not claim it was deleted.
   Keep diagnostics out of primary copy unless they help the user decide what to do.
+
+## Training lessons and quizzes
+
+Give each question one correct option and explain every answer. Introduce the
+scenario and named objects before asking what the reader would do or see.
+Give each scenario enough context to stand alone. Use direct questions and
+parallel answers. Avoid double negatives and unexplained shorthand.
+
+Before publishing, read the lesson from the trainee's position and verify
+the examples, references, answers, and feedback.

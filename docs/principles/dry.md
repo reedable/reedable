@@ -40,3 +40,10 @@ For example, a search index can store text from saved documents for fast
 lookups. An edit updates the saved document, and the indexer refreshes its
 entry. If the two disagree, the document wins. If the index is lost, rebuild
 it from the saved documents.
+
+## Recovery after interrupted writes
+
+For a multi-step write, document what can remain after an interruption, which
+durable checkpoints support retry, and how recovery detects and repairs
+unfinished work from authoritative data. Cover abrupt interruption as well
+as graceful shutdown.
