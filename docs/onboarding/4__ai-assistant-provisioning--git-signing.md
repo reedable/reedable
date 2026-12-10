@@ -66,3 +66,27 @@ git verify-commit HEAD
 ```
 
 **Step 7:** Push the commit to your development branch. Open the commit on GitHub and check that it shows **Verified**.
+
+**Step 8:** Enable the shared Git hooks for this account. If you do not already
+have a `reedable` clone, clone it into your workspace.
+
+```sh
+cd ~/Development
+git clone git@github.com:reedable/reedable.git
+```
+
+Set the hook path to the absolute path to `git-hooks/` in your clone.
+
+```sh
+git config --global core.hooksPath "$HOME/Development/reedable/git-hooks"
+```
+
+Run `git config --show-origin --get core.hooksPath` from a repository to check the
+effective path. Existing repositories and future clones use the account setting
+by default. A repository can override it through its own Git configuration.
+Pull updates in the `reedable` clone to update the hooks.
+
+Before a push, the shared hook checks the signatures of commits you are
+introducing to the destination. It uses your Git signature verification
+settings. If the hook reports an unsigned commit, recreate that commit with a
+valid signature and retry the push.

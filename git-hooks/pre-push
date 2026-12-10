@@ -1,0 +1,72 @@
+#!/bin/sh
+set -eu
+
+fail() {
+    printf 'pre-push: %s\n' "$*" >&2
+    exit 1
+}
+
+destination=$2
+export GIT_NO_REPLACE_OBJECTS=1
+scratch=$(mktemp -d "${TMPDIR:-/tmp}/reedable-pre-push.XXXXXXXX")
+trap 'rm -r -- "$scratch"' EXIT
+trap 'exit 1' HUP INT TERM
+
+# Git supplies the proposed ref updates on stdin. Deletions introduce no objects.
+awk '$2 !~ /^0+$/ { print $2 "^{}" }' | sort -u > "$scratch/pushed"
+[ -s "$scratch/pushed" ] || exit 0
+
+# Peel tags and keep commit tips. A ref can also point to a tree or a blob.
+commit_tips() {
+    git cat-file --batch-check='%(objectname) %(objecttype)' < "$1" > "$scratch/types" ||
+        return 1
+    awk '
+        $2 == "commit" { print $1 }
+        $2 != "commit" && $2 != "tree" && $2 != "blob" { failed = 1 }
+        END { exit failed }
+    ' "$scratch/types"
+}
+
+commit_tips "$scratch/pushed" > "$scratch/range" ||
+    fail "Cannot read the objects being pushed."
+[ -s "$scratch/range" ] || exit 0
+
+if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+    fail "Cannot determine push history from a shallow repository. Fetch the full history, then retry the push."
+fi
+
+# Include all visible destination refs, including those on other branches.
+# Remote-tracking refs can be stale or belong to a different push destination.
+git ls-remote --refs -- "$destination" > "$scratch/refs" ||
+    fail "Cannot list visible destination refs. Check remote access, then retry the push."
+awk '{ print $1 }' "$scratch/refs" | sort -u > "$scratch/destination"
+git cat-file --batch-check='%(objectname) %(objecttype)' < "$scratch/destination" > "$scratch/types" ||
+    fail "Cannot inspect destination objects."
+awk '$2 == "missing" { print $1 }' "$scratch/types" > "$scratch/missing"
+
+# Fetch missing advertised objects by ID without changing local refs or FETCH_HEAD.
+if [ -s "$scratch/missing" ]; then
+    git fetch --quiet --no-tags --no-write-fetch-head --no-auto-maintenance \
+        --no-recurse-submodules --refmap= --stdin -- "$destination" < "$scratch/missing" ||
+        fail "Cannot fetch visible destination history. Check remote access, then retry the push."
+fi
+
+awk '{ print $1 "^{}" }' "$scratch/destination" > "$scratch/peeled"
+commit_tips "$scratch/peeled" > "$scratch/destination-commits" ||
+    fail "Cannot read visible destination history."
+sed 's/^/^/' "$scratch/destination-commits" >> "$scratch/range"
+git rev-list --stdin < "$scratch/range" > "$scratch/introduced" ||
+    fail "Cannot determine which commits this push introduces."
+
+while IFS= read -r commit; do
+    if git verify-commit "$commit" > "$scratch/verification" 2>&1; then
+        continue
+    fi
+    git cat-file commit "$commit" > "$scratch/commit" ||
+        fail "Cannot read commit $commit."
+    if sed '/^$/q' "$scratch/commit" | grep -Eq '^gpgsig(-sha256)? '; then
+        cat "$scratch/verification" >&2
+        fail "Cannot verify the signature on commit $commit. Check the signing key and your Git verification configuration, then retry the push."
+    fi
+    fail "Commit $commit is unsigned. Recreate it with a valid signature before retrying the push."
+done < "$scratch/introduced"
