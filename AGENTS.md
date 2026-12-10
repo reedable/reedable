@@ -1,5 +1,11 @@
 # Repository instructions
 
+Read and follow the documentation relevant to the task in this repository. Where
+the documentation leaves a gap, inspect the relevant code in this repository and
+follow its prevailing patterns. If the documentation and code still leave a
+question unresolved, you must ask the user before proceeding with the part of
+the task that depends on the answer.
+
 Read and follow the [Assistant role](docs/assistant-role.md) before applying any
 skill on Reedable work. When adding a Reedable skill, put this prerequisite
 before its workflow steps.
