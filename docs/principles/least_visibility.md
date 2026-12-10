@@ -15,3 +15,11 @@ when a demonstrated need requires it, and only to the audience that needs it.**
 
 For example, if a view only needs an item count, return the count. The
 records used to compute it can stay with the component that owns them.
+
+## Command permissions
+
+Authorize commands at the boundary where they are handled. Check the
+actual caller and its arguments independently of which menus or buttons
+show the action. Give callers access only to resources authorized for
+that operation. Keep file selection and the authorized operation together
+in trusted code when a less trusted caller can invoke commands.

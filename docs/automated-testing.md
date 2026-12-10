@@ -18,6 +18,9 @@ constraints unrelated to the behavior under test.
   values, markup, or snapshots that make harmless changes fail the test.
 - Add coverage for new workflows and gaps exposed by a change. Preserve
   checks for unaffected behavior when updating tests.
+- When a test expects a control to block an operation, show that the
+  operation can succeed without that control. A broken or unreachable
+  fixture could otherwise make the test pass.
 
 ## Do not hardcode UI copy
 

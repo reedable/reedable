@@ -15,3 +15,10 @@ task or recipient. See [Secure by Default](secure_by_default.md).
 
 For example, a request for a public article needs its URL. It can omit an
 optional header that reveals which feed led the reader there.
+
+## State that links requests
+
+Review changes to connection reuse, session tickets, cookies, and cache
+validators for privacy effects. A recipient can use retained state to
+recognize a returning client or link its requests. Assess what a recipient
+can learn when a connection or client starts retaining state across tasks.

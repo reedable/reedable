@@ -14,3 +14,9 @@ make an exception and explain what changes before they decide.
 For example, if a site needs persistent storage to support a user’s task,
 offer persistence for that site and explain that it can recognize return
 visits. Keep storage ephemeral for other sites.
+
+## Stored content
+
+Treat content read from storage as untrusted. Apply validation or sanitization
+at the point of use, including when rendering. Input protections applied before
+saving do not replace the protections required when the data is read back.
