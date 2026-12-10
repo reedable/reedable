@@ -62,11 +62,24 @@ cat ~/.ssh/id_ed25519.pub
 
 **Step 7:** Add the public key at [GitHub SSH keys](https://github.com/settings/keys). Choose **New SSH key**, title it `alpha`, select **Authentication Key**, paste the key, and click **Add SSH key**.
 
-**Step 8:** Clone Xaga and the shared skills into the development workspace.
+**Step 8:** Create bare repositories and linked `main` worktrees for Xaga, Reedable, and the shared skills. Run these commands from the AI assistant's account.
 
+```sh
+mkdir -p "$HOME/Development"
+
+clone_worktree_repo() {
+    repository="$HOME/Development/$1"
+    git init --bare --initial-branch=main "$repository/.git" &&
+        git -C "$repository" remote add origin "git@github.com:reedable/$1.git" &&
+        git -C "$repository" fetch origin &&
+        git -C "$repository" worktree add --track -b main "$repository/main" origin/main
+}
+
+clone_worktree_repo xaga
+clone_worktree_repo reedable
+clone_worktree_repo reedable-skills
 ```
-git clone git@github.com:reedable/xaga.git
-git clone git@github.com:reedable/reedable-skills.git
-```
+
+`<repository>/.git` holds the shared Git data. Do development work from the linked `<repository>/main` checkout or from a worktree for your branch.
 
 **WARNING:** Before accepting GitHub's host key, verify the fingerprint against [GitHub's published fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints). The Ed25519 fingerprint is `SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU`. Enter `yes` only if it matches.

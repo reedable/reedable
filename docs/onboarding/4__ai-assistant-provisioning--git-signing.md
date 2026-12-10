@@ -59,32 +59,27 @@ git config --global commit.gpgsign true
 **WARNING:** Any staged changes will be included in this commit.
 
 ```
-cd ~/Development/xaga
-git checkout -b develop
+git -C "$HOME/Development/xaga" worktree add -b develop "$HOME/Development/xaga/develop" main
+cd "$HOME/Development/xaga/develop"
 git commit --allow-empty -m 'Verify commit signing'
 git verify-commit HEAD
 ```
 
 **Step 7:** Push the commit to your development branch. Open the commit on GitHub and check that it shows **Verified**.
 
-**Step 8:** Enable the shared Git hooks for this account. If you do not already
-have a `reedable` clone, clone it into your workspace.
+**Step 8:** Enable the shared Git hooks for this account. Use the linked
+`reedable/main` checkout created during
+[account provisioning](1__ai-assistant-provisioning--account.md).
+Set the hook path to the absolute path to `git-hooks/` in that checkout.
 
 ```sh
-cd ~/Development
-git clone git@github.com:reedable/reedable.git
-```
-
-Set the hook path to the absolute path to `git-hooks/` in your clone.
-
-```sh
-git config --global core.hooksPath "$HOME/Development/reedable/git-hooks"
+git config --global core.hooksPath "$HOME/Development/reedable/main/git-hooks"
 ```
 
 Run `git config --show-origin --get core.hooksPath` from a repository to check the
 effective path. Existing repositories and future clones use the account setting
 by default. A repository can override it through its own Git configuration.
-Pull updates in the `reedable` clone to update the hooks.
+Pull updates in the `reedable/main` worktree to update the hooks.
 
 Before a push, the shared hook checks the signatures of commits you are
 introducing to the destination. It uses your Git signature verification

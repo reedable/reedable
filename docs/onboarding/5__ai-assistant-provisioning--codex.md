@@ -19,16 +19,16 @@ codex
 
 **Step 3:** Open the displayed URL in the human operator's browser, sign in with the ChatGPT account, and enter the code. Complete sign-in.
 
-**Step 4:** Link the shared skills checkout in the workspace.
+**Step 4:** Link the shared skills worktree in the workspace.
 
-In the AI assistant's shell, go to the workspace where you cloned
-`reedable-skills` during [account provisioning](1__ai-assistant-provisioning--account.md).
+In the AI assistant's shell, go to the workspace where you set up
+`reedable-skills/main` during [account provisioning](1__ai-assistant-provisioning--account.md).
 Run the following commands from that directory:
 
 ```sh
 cd ~/Development
 mkdir -p .agents/skills
-ln -s ../../reedable-skills .agents/skills/reedable-skills
+ln -s ../../reedable-skills/main .agents/skills/reedable-skills
 ```
 
 Start a new Codex session from the workspace and type `$` to confirm that
