@@ -15,6 +15,7 @@ and use the [shared documentation index](docs/index.md) to find and read the
 guidance that applies to the task.
 
 - Before creating or moving a branch or worktree, read the
+  [contributing guide](CONTRIBUTING.md) and
   [Git worktree conventions](docs/git/git-worktrees.md).
 - Before editing documentation, read the
   [documentation conventions](docs/writing/documentation.md) and
