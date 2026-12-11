@@ -18,7 +18,9 @@ Read and follow the [Git worktree conventions](../../../../docs/git/git-worktree
    legacy files named `spike__*.md`. If the user explicitly selects a spike, use
    it. If there is no eligible story to pick or the user has neither selected a story nor asked
    you to choose, ask which story to start. Identify the implementation
-   repositories from the story and project instructions. Read each affected
+   repositories from the story and project instructions. Read `CONTRIBUTING.md`
+   in each affected repository, including the stories repository, for the
+   branching guidance that applies to that repository. Read each affected
    repository's applicable workflow and determine the exact implementation
    branch and base ref before claiming the story. Apply shared story naming
    conventions only where the project adopts them. If the workflow, repository
