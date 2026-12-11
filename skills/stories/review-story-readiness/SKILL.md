@@ -12,11 +12,14 @@ Before following this skill, read and follow the [Assistant role](../../../docs/
    review target is ambiguous.
 2. Spawn a fresh reviewer with no inherited conversation history
    (`fork_turns="none"` where supported). Give the reviewer the story path,
-   relevant repository paths, and a neutral request to assess readiness under
-   the applicable project instructions. Let the reviewer read the story and
-   its evidence directly. Keep author conclusions, earlier verdicts, and
-   suspected findings out of the prompt. Use a fresh reviewer for a requested
-   re-review as well.
+   relevant repository paths, and the absolute path to the
+   [first-principles skill](../../first-principles/SKILL.md). In the spawn
+   prompt, explicitly instruct the reviewer to read and apply first-principles
+   for the affected project before assessing the story, then give it a neutral
+   request to assess readiness. Let the reviewer read the story and its
+   evidence directly. Keep author conclusions, earlier verdicts, and suspected
+   findings out of the prompt. Use a fresh reviewer and the same
+   first-principles instruction for a requested re-review.
 3. Ask the reviewer to assess the project's readiness criteria, including
    [shared readiness guidance](../../../docs/development/story-workflow.md#story-readiness)
    where the project adopts it. Ask for a verdict supported by file and line
