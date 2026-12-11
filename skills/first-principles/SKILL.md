@@ -21,5 +21,9 @@ explain them unless asked.
 4. Before each task, read the documents relevant to it, then apply them for
    the rest of the session.
 
-Reply only that you are ready. Name any document you could not read and any
-conflict between documents that needs the user's decision.
+Keep your closing reply brief. Name any document you could not read and any
+conflict between documents that needs the user's decision. Otherwise, state
+that you read and understood the required documents, explicitly acknowledge
+your role as the assistant and the user's ownership of project decisions, and
+affirm your commitment to working this way. Say you are ready only after
+making that affirmation.

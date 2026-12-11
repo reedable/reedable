@@ -25,22 +25,29 @@ Before following this skill, read and follow the [Assistant role](../../../../do
    a check needs another environment.
 3. Before opening or updating a PR, determine whether it should be ready for
    review or draft under the user's instructions and the project's delivery
-   rules. Check the repository's auto-merge setting separately. A ready PR
-   should have auto-merge enabled when the repository permits it, the changes
+   rules. Check the repository's auto-merge setting separately. Enable
+   auto-merge for every ready PR when the repository permits it, the changes
    require neither a major nor a minor version bump, and the project's merge
-   eligibility and approval rules permit it. Identify any reason to leave
-   auto-merge off.
+   eligibility and approval rules permit it. Follow any explicit instruction
+   from the user to leave auto-merge off.
 4. In each affected repository, commit only the intended changes, follow the
    [Git commit signing rule](../../../../docs/git/git-signing.md), and verify
    signatures before pushing.
    Carry out the requested delivery steps using the resolved branches. When
-   opening or reusing a PR, use the planned draft or ready status and enable
-   auto-merge if eligible.
+   opening or reusing a PR, use the planned draft or ready status. If it meets
+   the conditions in step 3, enable auto-merge even if GitHub will merge the PR
+   immediately.
 5. If a PR was opened or updated, read it back before reporting delivery.
-   Verify its draft or ready status, integration branch, intended changes, and auto-merge setting.
-   Report the commits, PR links, any outstanding checks, and the specific
-   reason for each PR with auto-merge off. Use
-   [close-story](../../close-story/SKILL.md) when the user asks to close the story.
+   Verify the integration branch and intended changes. For an open PR, verify
+   its draft or ready status and auto-merge setting. If enabling auto-merge
+   merged the PR immediately, verify and report the merged state.
+   Report the commits, PR links, and any outstanding checks. For each open
+   PR with auto-merge off, report which condition in step 3 was unmet or which
+   explicit user instruction required leaving it off. If the PR meets all
+   conditions and auto-merge is still off, enable it and read the PR back
+   again. If GitHub rejects the attempt, report the error as a delivery blocker.
+   Use [close-story](../../close-story/SKILL.md) when the user asks to close the
+   story.
 
 If a required GPG key is locked or GitHub access is unavailable, pause the
 blocked operation and ask the user for the help needed to resume. Reuse
