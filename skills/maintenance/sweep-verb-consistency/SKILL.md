@@ -1,6 +1,6 @@
 ---
 name: sweep-verb-consistency
-description: Audit repository identifiers and prose for verbs that diverge from documented project vocabulary. Draft the findings and possible renames as a backlog story.
+description: Audit repository identifiers and prose for verbs that diverge from documented project vocabulary. Draft findings and proposed code, documentation, or vocabulary changes as a backlog story.
 ---
 
 # Verb consistency sweep
@@ -27,10 +27,22 @@ Before following this skill, read and follow the [Assistant role](../../../docs/
    verbs. Preserve distinctions where operations differ materially.
 4. Draft a story in the project's backlog using its story format. Include the
    scope, revision, vocabulary references, evidence for the findings, and
-   candidate conforming names. Describe the effects on code, tests, logs, CLI
-   text, and documentation, including any compatibility effects. Present
-   proposals for the user's decision. Leave vocabulary, naming decisions, and
-   all files outside the draft unchanged.
+   proposed corrections. Apply this precedence to each finding:
+   - Prefer an existing verb whose documented meaning matches the operation
+     at the caller's layer. Propose renaming the identifier in code when it
+     diverges, and updating related prose as needed. If the identifier already
+     conforms and only the prose diverges, propose a prose correction.
+   - If no documented verb fits and a new term would describe the operation
+     accurately, propose a vocabulary addition. Include the term's definition
+     and explain how it differs from the closest existing verbs.
+   - If an exception may be warranted, explain why, identify the specific uses
+     it would cover, and describe its costs and risks.
+
+   Describe the effects on code, tests, logs, CLI text, and documentation,
+   including compatibility effects. Put decisions about renames, vocabulary
+   additions, and exceptions to the human developer. Write only the backlog
+   draft during the audit.
+
 5. Check the draft against the inventory for omissions, including occurrences
    in prose and variants, and check each proposal against the documented
    definition. Report the draft path and any audit limits.
