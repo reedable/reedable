@@ -21,15 +21,16 @@ codex
 
 **Step 4:** Link the shared Reedable skills in the workspace.
 
-In the AI assistant's shell, go to the workspace where you set up
-`reedable/main` during [account provisioning](1__ai-assistant-provisioning--account.md).
-Run the following commands from that directory:
+In the AI assistant's shell, create the `.workspace` directory and link the
+skills from the `reedable/main` checkout set up during
+[account provisioning](1__ai-assistant-provisioning--account.md):
 
 ```sh
-cd ~/Development
+mkdir -p ~/Development/.workspace
+cd ~/Development/.workspace
 mkdir -p .agents/skills
-ln -s ../../reedable/main/skills .agents/skills/reedable-skills
+ln -s ../../../reedable/main/skills .agents/skills/reedable-skills
 ```
 
-Start a new Codex session from the workspace and type `$` to confirm that
-`implement` appears in the skill picker.
+Start a new Codex session from `~/Development/.workspace` and type `$` to
+confirm that `implement` appears in the skill picker.
