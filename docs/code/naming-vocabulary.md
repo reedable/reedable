@@ -8,6 +8,16 @@ Use context-dependent names such as `load` or `map` only when the caller can
 tell the source and operation from the layer. Use an explicit conversion or
 representation name when the code handles several representations.
 
+## Storage terms
+
+- **Index** organizes source records, or selected properties of those records,
+  for lookup, filtering, ordering, or search.
+- **Cache** retains copies of data or computed results for reuse. On a cache
+  miss, the caller can obtain the data from its source or compute it again.
+
+Name a component for the role it serves. Both indexes and caches can hold
+derived data and be rebuilt.
+
 ## Verbs
 
 ### Memory
