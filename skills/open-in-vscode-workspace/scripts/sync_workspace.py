@@ -1,4 +1,4 @@
-"""Sync a VS Code workspace to the repository container and matching worktrees."""
+"""Sync a VS Code workspace to the shared .workspace and matching worktrees."""
 
 import argparse
 import getpass
@@ -126,15 +126,16 @@ def main():
         if args.branch.startswith("-") or args.branch.startswith("refs/"):
             raise ValueError("Use a short local branch name such as bugfix/example.")
         git(root, "check-ref-format", f"refs/heads/{args.branch}")
-        default = root / ".workspace" / f"{args.branch}.code-workspace"
+        workspace_directory = root / ".workspace"
+        default = workspace_directory / f"{args.branch}.code-workspace"
         workspace = (args.workspace or default).expanduser().resolve()
         if workspace.suffix != ".code-workspace":
             raise ValueError("Use a .code-workspace file.")
         worktrees = matching_folders(root, args.branch, workspace)
         folders = [
             {
-                "name": root.name,
-                "path": Path(os.path.relpath(root, workspace.parent)).as_posix(),
+                "name": workspace_directory.name,
+                "path": Path(os.path.relpath(workspace_directory, workspace.parent)).as_posix(),
             },
             *worktrees,
         ]
@@ -146,6 +147,7 @@ def main():
             content = json.dumps({"folders": folders}, indent=2) + "\n"
         else:
             raise ValueError(f"No checked-out worktrees found for {args.branch}.")
+        workspace_directory.mkdir(exist_ok=True)
         if content != original:
             write_workspace(workspace, content)
         print(f"{'Synced' if content != original else 'Unchanged'}: {workspace}")
