@@ -22,10 +22,11 @@ Before following this skill, read and follow the [Assistant role](../../docs/ass
 
    The default file is `.workspace/bugfix/example.code-workspace` under
    the repository container. For an existing workspace dedicated to that
-   story, pass its path with `--workspace`. The script puts the repository
-   container first so a new Codex session in VS Code can start there and
-   discover the shared skills. It lists the matching worktrees after the
-   container and preserves other workspace configuration.
+   story, pass its path with `--workspace`. The script always lists the
+   repository container's `.workspace` directory as the first top-level
+   folder so new Codex sessions can start there and discover the shared
+   skills. Matching worktrees follow it. Rescanning preserves other workspace
+   configuration.
    Use `--no-open` if the user requests file-only operation.
 
 3. Report the workspace path, matching repositories, and whether VS Code was
