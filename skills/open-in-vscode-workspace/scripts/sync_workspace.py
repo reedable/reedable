@@ -1,4 +1,4 @@
-"""Sync VS Code workspace folders to existing Git worktrees on a story branch."""
+"""Sync a VS Code workspace to the repository container and matching worktrees."""
 
 import argparse
 import getpass
@@ -130,11 +130,18 @@ def main():
         workspace = (args.workspace or default).expanduser().resolve()
         if workspace.suffix != ".code-workspace":
             raise ValueError("Use a .code-workspace file.")
-        folders = matching_folders(root, args.branch, workspace)
+        worktrees = matching_folders(root, args.branch, workspace)
+        folders = [
+            {
+                "name": root.name,
+                "path": Path(os.path.relpath(root, workspace.parent)).as_posix(),
+            },
+            *worktrees,
+        ]
         if workspace.exists():
             original = workspace.read_bytes().decode("utf-8")
             content = update_folders(original, folders)
-        elif folders:
+        elif worktrees:
             original = None
             content = json.dumps({"folders": folders}, indent=2) + "\n"
         else:
@@ -144,7 +151,7 @@ def main():
         print(f"{'Synced' if content != original else 'Unchanged'}: {workspace}")
         for folder in folders:
             print(f"  {folder['name']}: {folder['path']}")
-        if not folders:
+        if not worktrees:
             print("No matching worktrees remain.")
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")
