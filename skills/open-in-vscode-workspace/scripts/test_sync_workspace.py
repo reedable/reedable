@@ -4,6 +4,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+
+from sync_workspace import desktop_command
 
 
 class SyncWorkspaceTests(unittest.TestCase):
@@ -45,6 +48,17 @@ class SyncWorkspaceTests(unittest.TestCase):
         self.sync()
         workspace = self.root / ".workspace" / f"{self.branch}.code-workspace"
         self.assert_folder_order(workspace, json.loads(workspace.read_text()))
+
+    @patch("sync_workspace.sys.platform", "win32")
+    @patch("sync_workspace.shutil.which", return_value="code")
+    def test_launch_includes_only_an_existing_story(self, _which):
+        workspace = self.root / "example.code-workspace"
+        story = self.root / "example story.md"
+        self.assertEqual(desktop_command(workspace, story), ["code", str(workspace)])
+        story.touch()
+        self.assertEqual(
+            desktop_command(workspace, story), ["code", str(workspace), str(story)]
+        )
 
     def test_resync_custom_workspace_creates_shared_directory_and_preserves_settings(self):
         workspace = self.root.parent / "custom.code-workspace"
