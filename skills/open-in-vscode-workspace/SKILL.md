@@ -11,6 +11,10 @@ Before following this skill, read and follow the [Assistant role](../../docs/ass
    guide, or the current story worktree. Prefer an explicit branch. If multiple
    active stories could match, ask which story. Identify the directory that
    contains the related repositories or their bare repositories.
+   Use the story file supplied in the request or locate it in the project's
+   stories repository using its documented layout. The shared layout is
+   `<state>/<category>/<story-slug>.md`, where the branch gives the category
+   and slug. Use the exact file if it exists. A branch may have no story file.
 2. Run the bundled Python 3 script with the repository container and exact
    branch. It scans that directory and its immediate repository children using
    Git's worktree registry, including linked worktrees outside the container.
@@ -27,6 +31,8 @@ Before following this skill, read and follow the [Assistant role](../../docs/ass
    folder so new Codex sessions can start there and discover the shared
    skills. Matching worktrees follow it. Rescanning preserves other workspace
    configuration.
+   Pass `--story /path/to/story.md` when the story file exists so VS Code
+   opens it in the editor with the workspace.
    Use `--no-open` if the user requests file-only operation.
 
 3. Report the workspace path, matching repositories, and whether VS Code was
@@ -35,6 +41,9 @@ Before following this skill, read and follow the [Assistant role](../../docs/ass
    stale, run **Developer: Reload Window** in that workspace only when desktop
    control is available. Otherwise report that reload is needed. Do not reload
    an unrelated window or claim to have verified the GUI from CLI output.
+   When desktop control is available, confirm that the story file is active
+   in the intended workspace and run **View: Pin Editor** if the tab is
+   unpinned. Otherwise report that pinning requires the editor command.
 
 Use existing worktrees. Creating a workspace does not require Git branches,
 checkouts, worktrees, or remote changes.

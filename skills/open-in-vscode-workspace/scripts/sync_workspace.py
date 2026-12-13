@@ -90,7 +90,7 @@ def write_workspace(workspace, content):
         Path(temporary).unlink(missing_ok=True)
 
 
-def desktop_command(workspace):
+def desktop_command(workspace, story=None):
     if sys.platform == "darwin":
         session = subprocess.run(
             ["launchctl", "print", f"gui/{os.getuid()}"],
@@ -103,11 +103,15 @@ def desktop_command(workspace):
     ):
         return None
 
+    paths = [str(workspace)]
+    if story is not None and story.is_file():
+        paths.append(str(story))
+
     code = shutil.which("code")
     if code:
-        return [code, str(workspace)]
+        return [code, *paths]
     if sys.platform == "darwin":
-        return ["open", "-b", "com.microsoft.VSCode", str(workspace)]
+        return ["open", "-b", "com.microsoft.VSCode", *paths]
     return None
 
 
@@ -116,6 +120,7 @@ def main():
     parser.add_argument("--root", type=Path, required=True, help="Directory containing the repositories")
     parser.add_argument("--branch", required=True, help="Exact local branch name")
     parser.add_argument("--workspace", type=Path, help="Existing or preferred workspace path")
+    parser.add_argument("--story", type=Path, help="Story Markdown file to open if it exists")
     parser.add_argument("--no-open", action="store_true", help="Only sync the file")
     args = parser.parse_args()
 
@@ -160,7 +165,8 @@ def main():
 
     if not args.no_open:
         try:
-            command = desktop_command(workspace)
+            story = args.story.expanduser().resolve() if args.story is not None else None
+            command = desktop_command(workspace, story)
             if command is None:
                 print("VS Code was not opened because no desktop launcher was available.")
             else:
