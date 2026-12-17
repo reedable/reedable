@@ -53,9 +53,10 @@ Transient task documents use these sections, in order:
   behavior, and measurements or estimates with their conditions as applicable.
 - **Sequencing** (optional) — the order in which related stories must land.
 - **Requirements** — the conditions the remaining work must satisfy.
-- **Compliance** (when applicable) — the security, accessibility, policy, or legal
-  obligation that applies to the story and the evidence required to verify it.
-  See [Reedable's accessibility principle](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md).
+- **Compliance** (when applicable) — a security, accessibility, policy, or legal
+  obligation specific to the story and the evidence required to verify it.
+  Principles, architecture documents, and conventions apply to every story;
+  do not restate them here.
 - **Out of scope** (optional) — nearby changes the story deliberately excludes. Include this section when an implementer could reasonably expect those changes to be part of the story.
 - **Remaining work** (optional) — concrete outstanding work that the requirements alone do not make clear. Omit this section when the requirements already describe what remains. Add it when work carries across sessions or needs a handoff, and record only the outstanding steps or blockers.
 - **References** — links to relevant durable documentation, code, and related tasks.
@@ -103,9 +104,10 @@ ordinary story readiness yourself without delegating.
 
 Check for unresolved decisions, contradictions, missing acceptance criteria,
 unsupported scope, and conflicts with applicable principles, architecture, and
-conventions. Verify relevant claims against code. Resolve concrete blockers
-before declaring the story ready. When a decision belongs to the user, explain
-the evidence and options.
+conventions. A story does not restate principles, architecture documents, or
+conventions; do not treat an omitted restatement as a gap. Verify relevant
+claims against code. Resolve concrete blockers before declaring the story
+ready. When a decision belongs to the user, explain the evidence and options.
 
 Use [review-story-readiness](../../skills/stories/review-story-readiness/SKILL.md)
 for a requested independent review.
