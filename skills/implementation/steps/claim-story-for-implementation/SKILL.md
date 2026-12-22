@@ -59,5 +59,8 @@ Read and follow the [Git worktree conventions](../../../../docs/git/git-worktree
    selected story, verified claim status, and the implementation paths.
 5. If this run created an implementation branch, use
    [open-in-vscode-workspace](../../../open-in-vscode-workspace/SKILL.md) for
-   each new branch name after step 4 verifies its worktrees. If the workspace
-   cannot be created or opened, report the failure and continue.
+   each new branch name after step 4 verifies its worktrees, passing
+   `--no-open` so VS Code is not launched or focused. Pass `--story` when the
+   story file exists. Report each workspace file path and that it was not
+   opened. If the workspace file cannot be created, report the failure and
+   continue. Open a workspace only when the user asks.
