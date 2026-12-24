@@ -1,0 +1,4 @@
+interface:
+  display_name: "Monitor PR"
+  short_description: "Watch a pull request until it merges"
+  default_prompt: "Use $monitor-pr to watch this pull request, fix CI failures it causes, and resubmit jobs that had no runner."

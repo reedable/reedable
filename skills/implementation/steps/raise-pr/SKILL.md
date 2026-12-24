@@ -69,6 +69,7 @@ PR requires authorization for that action.
    delivery blocker.
    Use [close-story](../../close-story/SKILL.md) when the user asks to close the
    story.
+   Use [monitor-pr](../monitor-pr/SKILL.md) when the user asks to monitor the PR.
 
 If a required GPG key is locked or GitHub access is unavailable, pause the
 blocked operation and ask the user for the help needed to resume. Reuse
