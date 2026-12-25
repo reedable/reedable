@@ -26,9 +26,14 @@ PR requires authorization for that action.
    [verify-implementation](../verify-implementation/SKILL.md) if evidence is
    missing or stale. Follow the project's verification handoff rules when
    a check needs another environment.
-3. Before opening or updating a PR, determine whether it should be ready for
-   review or draft under the user's instructions and the project's delivery
-   rules. Check the repository's auto-merge setting separately. Enable
+3. A project's own rule on draft PRs supersedes this one; follow it. Otherwise,
+   raising a PR as a draft is prohibited. Open every PR ready for review. If you
+   judge that a PR must be a draft, first explain the justification to the user
+   clearly, including what a draft changes about its delivery, and get their
+   permission to keep it in draft. Do not open it as a draft or convert it to
+   one until they grant it. An explicit request from the user for a draft is
+   permission. Your own wish for review or to hold back auto-merge is not.
+   Check the repository's auto-merge setting separately. Enable
    auto-merge for every ready PR when the repository permits it, the changes
    require neither a major nor a minor version bump, and the project's merge
    eligibility and approval rules permit it. Follow any explicit instruction
