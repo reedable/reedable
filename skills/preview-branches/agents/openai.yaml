@@ -1,0 +1,4 @@
+interface:
+  display_name: "Preview Branches"
+  short_description: "Try in-flight branches together on develop"
+  default_prompt: "Use $preview-branches to merge the branches I name into the local develop preview."
