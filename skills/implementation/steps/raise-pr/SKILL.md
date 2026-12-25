@@ -70,8 +70,9 @@ PR requires authorization for that action.
    PR with auto-merge off, report which condition in step 3 was unmet or which
    explicit user instruction required leaving it off. If the PR meets all
    conditions and auto-merge is still off, run the helper from step 4 and read
-   the PR back again. If GitHub rejects the attempt, report the error as a
-   delivery blocker.
+   the PR back again. If auto-merge cannot be enabled on an eligible PR, for any
+   reason, including a local permission check, report it to the user as a
+   delivery blocker. Do not leave it off on your own judgment.
    Use [close-story](../../close-story/SKILL.md) when the user asks to close the
    story.
    Use [monitor-pr](../monitor-pr/SKILL.md) when the user asks to monitor the PR.
