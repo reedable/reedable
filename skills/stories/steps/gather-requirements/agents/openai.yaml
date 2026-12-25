@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gather Requirements"
+  short_description: "Learn what the user wants before acting"
+  default_prompt: "Use $gather-requirements to find out what I want before you investigate or propose anything."
