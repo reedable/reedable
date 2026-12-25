@@ -1,4 +1,4 @@
-"""Sync a VS Code workspace to the shared .workspace and matching worktrees."""
+"""Sync a VS Code workspace to the repository container and matching worktrees."""
 
 import argparse
 import getpass
@@ -139,8 +139,8 @@ def main():
         worktrees = matching_folders(root, args.branch, workspace)
         folders = [
             {
-                "name": workspace_directory.name,
-                "path": Path(os.path.relpath(workspace_directory, workspace.parent)).as_posix(),
+                "name": root.name,
+                "path": Path(os.path.relpath(root, workspace.parent)).as_posix(),
             },
             *worktrees,
         ]
@@ -152,7 +152,6 @@ def main():
             content = json.dumps({"folders": folders}, indent=2) + "\n"
         else:
             raise ValueError(f"No checked-out worktrees found for {args.branch}.")
-        workspace_directory.mkdir(exist_ok=True)
         if content != original:
             write_workspace(workspace, content)
         print(f"{'Synced' if content != original else 'Unchanged'}: {workspace}")

@@ -41,10 +41,10 @@ class SyncWorkspaceTests(unittest.TestCase):
         folders = content["folders"]
         self.assertEqual(
             [(workspace.parent / folder["path"]).resolve() for folder in folders],
-            [self.root / ".workspace", self.repository],
+            [self.root, self.repository],
         )
 
-    def test_default_workspace_starts_with_shared_directory(self):
+    def test_default_workspace_starts_with_repository_container(self):
         self.sync()
         workspace = self.root / ".workspace" / f"{self.branch}.code-workspace"
         self.assert_folder_order(workspace, json.loads(workspace.read_text()))
@@ -60,16 +60,15 @@ class SyncWorkspaceTests(unittest.TestCase):
             desktop_command(workspace, story), ["code", str(workspace), str(story)]
         )
 
-    def test_resync_custom_workspace_creates_shared_directory_and_preserves_settings(self):
+    def test_resync_custom_workspace_updates_folders_and_preserves_settings(self):
         workspace = self.root.parent / "custom.code-workspace"
         workspace.write_text(
-            '{"folders":[{"path":"Development"}],"settings":{"editor.tabSize":4}}'
+            '{"folders":[{"path":"Development/.workspace"}],"settings":{"editor.tabSize":4}}'
         )
         self.sync("--workspace", workspace)
         updated = workspace.read_text()
         content = json.loads(updated)
         self.assert_folder_order(workspace, content)
-        self.assertTrue((self.root / ".workspace").is_dir())
         self.assertEqual(content["settings"], {"editor.tabSize": 4})
         self.sync("--workspace", workspace)
         self.assertEqual(workspace.read_text(), updated)
