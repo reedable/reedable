@@ -1,0 +1,4 @@
+interface:
+  display_name: "Abort Release"
+  short_description: "Abandon a version that will not ship"
+  default_prompt: "Use $abort-release to abandon this release and move on to the next version."
