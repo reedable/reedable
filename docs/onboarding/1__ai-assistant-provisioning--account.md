@@ -82,3 +82,22 @@ clone_worktree_repo reedable
 `<repository>/.git` holds the shared Git data. Do development work from the linked `<repository>/main` checkout or from a worktree for your branch.
 
 **WARNING:** Before accepting GitHub's host key, verify the fingerprint against [GitHub's published fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints). The Ed25519 fingerprint is `SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU`. Enter `yes` only if it matches.
+
+**Step 9:** Hide the repositories in the `~/Development` folder of a VS Code workspace.
+
+Workspaces list `~/Development` first so that AI assistant sessions start there. These settings apply to that folder only. A worktree listed in the workspace as its own folder stays visible and searchable.
+
+```sh
+mkdir -p "$HOME/Development/.vscode"
+cat > "$HOME/Development/.vscode/settings.json" <<'EOF'
+{
+  "files.exclude": { "[!.]*": true },
+  "search.exclude": {
+    "[!.]*": true,
+    ".agents": true,
+    ".claude": true,
+    ".workspace": true
+  }
+}
+EOF
+```

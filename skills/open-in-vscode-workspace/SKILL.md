@@ -27,9 +27,12 @@ Before following this skill, read and follow the [Assistant role](../../docs/ass
    The default file is `.workspace/bugfix/example.code-workspace` under
    the repository container. For an existing workspace dedicated to that
    story, pass its path with `--workspace`. The script always lists the
-   repository container's `.workspace` directory as the first top-level
-   folder so new Codex sessions can start there and discover the shared
-   skills. Matching worktrees follow it. Rescanning preserves other workspace
+   repository container as the first top-level folder so new AI assistant
+   sessions start there and discover the shared skills. Matching worktrees
+   follow it. The container's `.vscode/settings.json`, created during
+   [account provisioning](../../docs/onboarding/1__ai-assistant-provisioning--account.md),
+   hides the repositories in that folder, so that search covers only the
+   worktrees in the workspace. Rescanning preserves other workspace
    configuration.
    Pass `--story /path/to/story.md` when the story file exists so VS Code
    opens it in the editor with the workspace.
