@@ -1,0 +1,4 @@
+interface:
+  display_name: "Release"
+  short_description: "Run RC and Release workflows to completion"
+  default_prompt: "Use $release to run a release candidate and see it through."
