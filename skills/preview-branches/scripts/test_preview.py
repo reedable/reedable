@@ -117,6 +117,24 @@ class PreviewTests(unittest.TestCase):
                 if name == "shared":
                     self.git(self.develop, "restore", name)
 
+    def test_rebuild_waits_for_a_pull_request_from_develop(self):
+        self.preview("add", "feature/a", "feature/c")
+        self.git(self.develop, "push", "origin", "develop")
+        before = self.head()
+        self.assertIn("pull request", self.preview("rebuild", status=1))
+        self.preview("remove", "feature/a", status=1)
+        self.assertEqual(self.head(), before)
+        self.assertEqual(self.preview("status").count("included"), 2)
+        self.git(self.main, "push", "origin", "develop:main")
+        self.assertEqual(self.preview("rebuild").count("Landed"), 2)
+
+    def test_rebuild_force_replaces_a_pushed_develop(self):
+        self.preview("add", "feature/c")
+        self.git(self.develop, "push", "origin", "develop")
+        self.git(self.main, "branch", "-D", "feature/c")
+        self.preview("rebuild", "--force")
+        self.assertFalse((self.develop / "separate").exists())
+
     def test_rebuild_refuses_during_a_merge(self):
         self.preview("add", "feature/a", "feature/b", status=1)
         self.assertIn("merge is in progress", self.preview("rebuild", status=1))

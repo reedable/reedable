@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Manage a local develop branch as a disposable preview of in-flight branches."""
+"""Manage a local develop branch as a preview of in-flight branches."""
 
 import argparse
 import os
@@ -100,6 +100,23 @@ class Preview:
             )
         print(f"Discarding commits. {message}")
 
+    def validate_not_awaiting_merge(self, force=False):
+        remote = f"origin/{PREVIEW}"
+        if not self.is_success("show-ref", "--verify", f"refs/remotes/{remote}"):
+            return
+        if force or self.is_ancestor(remote, BASE):
+            return
+        raise PreviewError(
+            f"{remote} has commits that {BASE} lacks, so a pull request from {PREVIEW} "
+            "may be open. Rebuild after it merges, or use rebuild --force."
+        )
+
+    def validate_rebuild(self, force=False):
+        self.validate_clean()
+        self.validate_no_unique_commits(force)
+        self.run("fetch", "origin", check=True)
+        self.validate_not_awaiting_merge(force)
+
     def merge(self, branch, ref):
         if self.is_ancestor(ref, "HEAD"):
             print(f"Up to date: {branch}")
@@ -152,18 +169,18 @@ class Preview:
         self.merge_tracked()
 
     def remove(self, branches):
-        self.validate_clean()
-        self.validate_no_unique_commits()
+        self.validate_rebuild()
         for branch in branches:
             if branch not in self.list_tracked():
                 raise PreviewError(f"Not tracked: {branch}")
         self.untrack(branches)
-        self.rebuild()
+        self.reset_and_merge()
 
     def rebuild(self, force=False):
-        self.validate_clean()
-        self.validate_no_unique_commits(force)
-        self.run("fetch", "origin", check=True)
+        self.validate_rebuild(force)
+        self.reset_and_merge()
+
+    def reset_and_merge(self):
         for branch in self.list_tracked():
             ref = self.find_ref(branch)
             if ref and self.is_ancestor(ref, BASE):
@@ -211,7 +228,7 @@ def main():
         "rebuild", help=f"Reset to {BASE} and merge tracked branches that have not landed"
     )
     rebuild.add_argument(
-        "--force", action="store_true", help="Discard commits that are on no other branch"
+        "--force", action="store_true", help=f"Rebuild even if {PREVIEW} has commits found nowhere else or awaiting merge"
     )
     commands.add_parser("status", help="Show tracked branches")
     args = parser.parse_args()
