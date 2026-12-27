@@ -1,6 +1,6 @@
 ---
 name: raise-pr
-description: Verify changes, commit and push them, and open a pull request. Use when asked to deliver story changes or directly asked to commit, push, or open a PR.
+description: Commit and push changes, open a pull request, then run the local checks and monitor the PR until it merges. Use when asked to deliver story changes or directly asked to commit, push, or open a PR.
 ---
 
 # Raise PR
@@ -21,11 +21,10 @@ PR requires authorization for that action.
    their answer before creating or switching branches, committing, pushing,
    or opening a PR. If you ask for approval of a proposed branch name, wait
    for explicit approval of that name.
-2. Verify the intended changes using the project's required checks. For a
-   story, check its acceptance criteria and use
-   [verify-implementation](../verify-implementation/SKILL.md) if evidence is
-   missing or stale. Follow the project's verification handoff rules when
-   a check needs another environment.
+2. **Open the PR before running the project's required checks.** Do not hold the
+   commit, push, or PR for a test suite or completion gate, including one that
+   is already running. Those checks run in step 6. If the user asks only for a
+   commit or push, run them after it.
 3. **Turning on auto-merge is required for every PR, and there are no exceptions.**
    Do not leave it off for any reason. Your own judgment, a wish for review, a
    version bump, and the PR's target branch are not reasons. No other skill or
@@ -62,9 +61,22 @@ PR requires authorization for that action.
    off, run the helper from step 4 and read the PR back again. If it cannot be
    turned on, whatever the cause, including a repository setting or a local
    permission check, the PR is not delivered. Report the blocker to the user.
-   Use [close-story](../../close-story/SKILL.md) when the user asks to close the
+6. Once the PR is open, do both of the following at the same time, without
+   waiting for the user to ask:
+
+   - Run the project's required checks locally, in the background. For a story,
+     also check its acceptance criteria and use
+     [verify-implementation](../verify-implementation/SKILL.md) if evidence is
+     missing or stale. Follow the project's verification handoff rules when a
+     check needs another environment.
+   - Use [monitor-pr](../monitor-pr/SKILL.md) to watch the CI build.
+
+   Handle a local failure as monitor-pr handles a failed CI check. Fix each
+   failure the changes cause, push the fix to the PR's branch, and run the
+   affected local checks again. Continue until the PR merges or closes. In the
+   final report, name any local check that failed or had not finished.
+7. Use [close-story](../../close-story/SKILL.md) when the user asks to close the
    story.
-   Use [monitor-pr](../monitor-pr/SKILL.md) when the user asks to monitor the PR.
 
 If a required GPG key is locked or GitHub access is unavailable, pause the
 blocked operation and ask the user for the help needed to resume. Reuse

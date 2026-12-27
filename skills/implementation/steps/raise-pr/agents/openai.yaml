@@ -1,4 +1,4 @@
 interface:
   display_name: "Raise PR"
-  short_description: "Verify changes and open a pull request"
-  default_prompt: "Use $raise-pr to verify the intended changes and open a pull request."
+  short_description: "Open a pull request and monitor it until it merges"
+  default_prompt: "Use $raise-pr to open a pull request for the intended changes, then run the local checks and monitor it until it merges."
