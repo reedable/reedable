@@ -21,7 +21,7 @@ that cancels the one in progress. Report to the user in the conversation.
 1. Identify the PR from the request, or from the current branch when none is
    named. Find the worktree that has its branch checked out, and read the
    project's instructions and verification rules. Record whether auto-merge is
-   on. Enable it only when the user asks, using the helper and conditions in
+   on. Enable it only when the user asks, using the helper in
    [raise-pr](../raise-pr/SKILL.md).
 2. Listen for changes in the background, so that the user can keep working:
 

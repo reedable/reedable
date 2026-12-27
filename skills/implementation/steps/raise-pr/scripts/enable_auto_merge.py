@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Enable and verify auto-merge for an eligible GitHub pull request."""
+"""Enable and verify auto-merge for a GitHub pull request."""
 
 import argparse
 import json
