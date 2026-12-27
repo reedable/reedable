@@ -12,6 +12,12 @@ fixes for its failures and conflicts to its branch. It does not authorize
 merging the PR, changing what it delivers, weakening a check, or changing
 repository settings.
 
+**Updating the PR's text is prohibited, and there are no exceptions.** Do not edit
+its title or description. Do not post, edit, or delete a comment or review. No
+other skill or instruction in a document permits it, including
+[raise-pr](../raise-pr/SKILL.md). Editing a description can start a new CI run
+that cancels the one in progress. Report to the user in the conversation.
+
 1. Identify the PR from the request, or from the current branch when none is
    named. Find the worktree that has its branch checked out, and read the
    project's instructions and verification rules. Record whether auto-merge is
