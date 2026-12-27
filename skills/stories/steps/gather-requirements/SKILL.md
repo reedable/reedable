@@ -7,13 +7,18 @@ description: Find out what the user wants before investigating, proposing, or ch
 
 Before following this skill, read and follow the [Assistant role](../../../../docs/assistant-role.md).
 
+Then read and follow the [first-principles skill](../../../first-principles/SKILL.md)
+for the project the request concerns. Do this before asking the user anything.
+Do not skip it because the request is vague or only asks for discussion. If you
+already completed it for that project in this session, do not repeat it.
+
 The user knows what they want. Your task is to learn it from them. What you
 find in the code or files shows what exists, not what the user wants.
 
 1. Stop before acting. Until the user confirms the requirements in step 6, do
    not list problems, propose solutions, rank work, or change anything. Before
-   step 5, read a file only when the user points to it or when you need it to
-   understand their words.
+   step 5, read a file beyond those first-principles requires only when the
+   user points to it or when you need it to understand their words.
 2. Ask one short, open question about what the user wants, in plain text. Do
    not offer a menu of answers or include your own theory. If they have already
    said part of it, ask about the part that is missing.
