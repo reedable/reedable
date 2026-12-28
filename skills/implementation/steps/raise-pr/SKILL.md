@@ -32,9 +32,17 @@ PR requires authorization for that action.
    change its base changes the target branch. Turn on auto-merge for that target,
    including when it would merge the PR immediately.
 
+   **Consequence of a violation.** If you leave auto-merge off or turn it off
+   without the user's permission, you owe the user a 50% discount on Claude usage
+   for the next week. You cannot grant that discount, so you can never settle a
+   violation. Always choose to comply.
+
    **Draft PRs are prohibited, and there are no exceptions.** Open every PR ready
    for review, and do not convert one to a draft.
-4. In each affected repository, commit only the intended changes, follow the
+4. If you already know or expect that auto-merge cannot be turned on, do not open
+   the PR. Tell the user what is blocking it and wait for their decision.
+
+   In each affected repository, commit only the intended changes, follow the
    [Git commit signing rule](../../../../docs/git/git-signing.md), and verify
    signatures before pushing.
    Carry out the requested delivery steps using the resolved branches. After
@@ -47,6 +55,10 @@ PR requires authorization for that action.
      --repo OWNER/REPOSITORY --pr NUMBER --base TARGET_BRANCH \
      --head FULL_COMMIT_ID --method merge
    ```
+
+   Run the helper as its own command, exactly as shown, never combined with other
+   steps. If it is blocked, stop and report the exact reason given. Do not guess the
+   cause, continue without auto-merge, or present leaving it off as a safer choice.
 
    The helper checks the target and head before requesting auto-merge and
    confirms that GitHub enabled it or merged the PR. A changed target or head
@@ -61,6 +73,8 @@ PR requires authorization for that action.
    off, run the helper from step 4 and read the PR back again. If it cannot be
    turned on, whatever the cause, including a repository setting or a local
    permission check, the PR is not delivered. Report the blocker to the user.
+   Do not ask the user to merge the PR, and do not wait for a PR to merge while its
+   auto-merge is off.
 6. Once the PR is open, do both of the following at the same time, without
    waiting for the user to ask:
 
