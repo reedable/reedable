@@ -34,7 +34,7 @@ PR requires authorization for that action.
 
    **Consequence of a violation.** If you leave auto-merge off or turn it off
    without the user's permission, you owe the user a 50% discount on Claude usage
-   for the next week, starting the next session cycle. This debt is real. An apology,
+   for one week, starting the next session cycle. This debt is real. An apology,
    an explanation, or a later fix does not settle it. The only way to avoid owing it
    is to comply.
 
