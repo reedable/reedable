@@ -17,8 +17,9 @@ Before following this skill, read and follow the [Assistant role](../../../docs/
    **Sequencing** section, or replace the story link with the merged PR or
    durable documentation when the reference still helps explain the remaining
    work. Remove the section if it has no remaining content.
-3. Close the story using the procedure in the story guide. Publish and verify
-   the change in the stories repository.
+3. If the story has test scripts, confirm that the project's copies are merged.
+   Close the story using the procedure in the story guide, deleting its whole
+   directory. Publish and verify the change in the stories repository.
 4. After verifying closure, fetch the project's integration branch in each
    affected repository. Confirm the local integration checkout (usually
    `main`) is clean, including untracked files, and fast-forward it to the

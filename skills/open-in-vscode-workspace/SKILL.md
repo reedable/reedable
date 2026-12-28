@@ -13,7 +13,7 @@ Before following this skill, read and follow the [Assistant role](../../docs/ass
    contains the related repositories or their bare repositories.
    Use the story file supplied in the request or locate it in the project's
    stories repository using its documented layout. The shared layout is
-   `<state>/<category>/<story-slug>.md`, where the branch gives the category
+   `<state>/<category>/<story-slug>/README.md`, where the branch gives the category
    and slug. Use the exact file if it exists. A branch may have no story file.
 2. Run the bundled Python 3 script with the repository container and exact
    branch. It scans that directory and its immediate repository children using
@@ -34,7 +34,7 @@ Before following this skill, read and follow the [Assistant role](../../docs/ass
    hides the repositories in that folder, so that search covers only the
    worktrees in the workspace. Rescanning preserves other workspace
    configuration.
-   Pass `--story /path/to/story.md` when the story file exists so VS Code
+   Pass `--story /path/to/<story-slug>/README.md` when the story file exists so VS Code
    opens it in the editor with the workspace.
    Use `--no-open` if the user requests file-only operation.
 
