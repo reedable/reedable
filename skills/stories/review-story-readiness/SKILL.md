@@ -7,6 +7,12 @@ description: Have a fresh independent agent assess a development story's readine
 
 Before following this skill, read and follow the [Assistant role](../../../docs/assistant-role.md).
 
+**The story writer's job is to update the story until neither an independent
+reviewer nor the implementer who follows, both without any context, claims a blocker
+or violates a principle.** The story writer is the assistant that uses this skill. A
+blocker or an overstep that the story allows is a defect in the story. Do not blame
+the reviewer or the implementer for it, and do not hand it to the user.
+
 1. Identify the story, its stories repository, and the project it affects.
    Read the applicable story guide and repository instructions. Ask if the
    review target is ambiguous.
@@ -32,5 +38,12 @@ Before following this skill, read and follow the [Assistant role](../../../docs/
    restate principles, so a missing restatement is not a blocker.
 5. Wait for the independent verdict and the overstep report, and report both to
    the user. If delegation is unavailable, report that the independent review
-   could not run. Keep the review results in the work report. Changes to the
-   story or its status require a separate request.
+   could not run. Keep the review results in the work report.
+6. Update the story to close every blocker and every likely overstep, without
+   waiting for a separate request. Verify each finding against the code and the
+   documents first. Do not add requirements of your own, reopen the user's
+   decisions, or restate principles. Bring a finding to the user only when it needs
+   a decision that belongs to them. Follow the project's publishing rules.
+7. Read the updated story as an implementer without context would, and close any gap
+   that remains. Report what changed. Run another independent review only when the
+   user asks for one. A change to the story's status requires a separate request.
