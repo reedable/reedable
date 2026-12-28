@@ -28,8 +28,9 @@ Read and follow the [Git worktree conventions](../../../../docs/git/git-worktree
    conflict, ask the user to resolve the uncertainty and wait before claiming
    the story or creating any branch or worktree.
 2. Claim the story before creating any implementation branch or worktree.
-   In `<project>-stories/`, move the story from available or ready to active
-   using the project's documented mechanism, preserving the category path. Complete any
+   In `<project>-stories/`, move the story, with everything in its directory, from available
+   or ready to active using the project's documented mechanism, preserving the
+   category path. Complete any
    required commit and push, then verify the claim. If the story is already active, verify
    that the claim belongs to this work before resuming. If the claim push is
    rejected because the remote advanced, check whether the story is still
@@ -57,7 +58,15 @@ Read and follow the [Git worktree conventions](../../../../docs/git/git-worktree
    session title to the exact branch name. If the session cannot be renamed
    from the current interface, report the exact title to use. Report the
    selected story, verified claim status, and the implementation paths.
-5. If this run created an implementation branch, use
+5. If the story has [test scripts](../../../../docs/development/story-workflow.md#story-tests)
+   that are not in the implementation worktree yet, copy each one to the place the
+   story names. Leave the originals in the story unchanged. Fit the copies to the
+   current code. Change only how a test reaches the code, such as names, paths, and
+   setup, not what it proves. Run them, and report which pass and which fail. If a
+   test of new behavior already passes, a protection test fails, or a test cannot be
+   fitted without changing what it proves, stop and tell the user. Otherwise, commit
+   the tests on their own before implementation starts.
+6. If this run created an implementation branch, use
    [open-in-vscode-workspace](../../../open-in-vscode-workspace/SKILL.md) for
    each new branch name after step 4 verifies its worktrees, passing
    `--no-open` so VS Code is not launched or focused. Pass `--story` when the

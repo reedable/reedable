@@ -26,9 +26,15 @@ Before following this skill, read and follow the [Assistant role](../../../docs/
    step 5 describes. Flag
    unresolved decisions that materially affect scope or readiness and bring
    decisions that belong to the user back to them.
-5. Save the story using the project's format and status rules. Place it in a
+5. Where the project adopts [story tests](../../../docs/development/story-workflow.md#story-tests),
+   script the tests while writing the story. Run them against the project's current
+   code in a temporary copy, and delete the copy afterward. Confirm that each test of
+   new behavior fails because that behavior is missing, and that each protection test
+   passes. List the tests in the story as that section describes.
+6. Save the story using the project's format and status rules. Place it in a
    ready state only when it meets the project's readiness criteria. Otherwise,
    use the appropriate draft or backlog state and record what remains unresolved.
    Follow the user's scope and the project's publishing rules.
-6. Report the story location, its status, and any decisions still needed. End
-   after writing the story unless the user also asks to start implementation.
+7. Report the story location, its status, its test results, and any decisions
+   still needed. End after writing the story unless the user also asks to start
+   implementation.

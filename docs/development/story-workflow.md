@@ -13,15 +13,19 @@ change. When only part of an idea becomes a story, keep only the part that
 the stories do not cover. Apply this rule regardless of which story
 directory holds the work.
 
-Story files describe remaining work and live in one of four directories.
+Stories describe remaining work. Each story has its own directory, which lives in
+one of four lifecycle directories.
 
 - **`backlog/`** — items needing review, grooming, splitting, or prerequisite decisions before they can be selected.
 - **`deferred/`** — reviewed items deliberately deprioritized from upcoming work.
 - **`available/`** — bounded items ready to be picked up without further grooming or unresolved prerequisite decisions.
 - **`active/`** — the small set of items currently selected for implementation or investigation.
 
-Task documents live one category level below their lifecycle directory.
-Ideas remain in `ideas/` until they become stories.
+Story directories live one category level below their lifecycle directory. A story
+directory holds the task document, `README.md`, and any
+[test scripts](#story-tests) in `tests/`. Move and delete the directory as a whole.
+Ideas remain in `ideas/` until they become stories. An idea does not need a
+directory.
 
 Review moves a backlog item to `available/` when it is ready for selection or to
 `deferred/` when it is deliberately deprioritized. A deferred item moves to
@@ -53,6 +57,8 @@ Transient task documents use these sections, in order:
   behavior, and measurements or estimates with their conditions as applicable.
 - **Sequencing** (optional) — the order in which related stories must land.
 - **Requirements** — the conditions the remaining work must satisfy.
+- **Tests** (when the story has test scripts) — for each script, where it goes in
+  the project and what it proves. See [Story tests](#story-tests).
 - **Compliance** (when applicable) — a security, accessibility, policy, or legal
   obligation specific to the story and the evidence required to verify it.
   Principles, architecture documents, and conventions apply to every story;
@@ -73,9 +79,29 @@ estimates and behavior that still needs verification.
 
 Keep transient tasks focused on remaining work. Do not include completed-work summaries, implementation history, or lists of resolved items. Remove work as it is completed. Lasting decisions and descriptions of implemented behavior belong in durable documentation.
 
+## Story tests
+
+Script a story's tests while writing the story, and keep them in the story's
+`tests/` directory. They travel with the story and become a permanent part of the
+project when it is claimed. A story that has nothing to test with a script has no
+`tests/` directory.
+
+In the story's **Tests** section, separate the two kinds of test:
+
+- Tests of new behavior, which fail until the story is implemented.
+- Protection tests, which pass today and must keep passing.
+
+Also list the behavior that the scripts do not cover.
+
+The scripts in the story are the ones that count until the story is claimed.
+Claiming copies them into the project and fits the copies to its current code. That
+may change how a test reaches the code, such as names, paths, and setup. It may not
+change what the test proves. From then on, the project's copies count, and the
+originals in the story stay as they were written.
+
 ## Story, branch, and worktree names
 
-Use `<state>/<category>/<story-slug>.md` for the story and
+Use `<state>/<category>/<story-slug>/README.md` for the story and
 `<category>/<story-slug>` for its Git branch. Follow the shared
 [Git worktree conventions](../git/git-worktrees.md) when choosing the checkout path.
 
