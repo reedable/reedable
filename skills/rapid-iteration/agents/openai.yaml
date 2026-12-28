@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rapid Iteration"
+  short_description: "Try in-flight branches together on develop"
+  default_prompt: "Use $rapid-iteration to merge the branches I name into the local develop preview."

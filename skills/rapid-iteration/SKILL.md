@@ -1,9 +1,9 @@
 ---
-name: preview-branches
+name: rapid-iteration
 description: Merge in-flight branches into a local develop worktree so the user can validate them together before their pull requests merge. Use when asked to preview, integrate, or try branches on develop, or to update, rebuild, or check that preview.
 ---
 
-# Preview branches
+# Rapid iteration
 
 Before following this skill, read and follow the [Assistant role](../../docs/assistant-role.md).
 
@@ -28,7 +28,7 @@ Push `develop` or open a pull request from it only when the user asks.
    [Git worktree conventions](../../docs/git/git-worktrees.md).
 
    ```sh
-   python3 /path/to/preview-branches/scripts/preview.py \
+   python3 /path/to/rapid-iteration/scripts/preview.py \
      --repository /path/to/repository add feature/example bugfix/example
    ```
 
