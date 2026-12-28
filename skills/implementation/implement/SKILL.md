@@ -36,6 +36,21 @@ Once setup succeeds and you have read the required documentation, work through
 the story’s requirements in the verified worktrees without waiting for a
 separate instruction to begin.
 
+**Overengineering is prohibited, and there are no exceptions.** Build only what the
+story requires, with the smallest change that meets it.
+
+- Use the functions, types, and patterns that the project already has. Do not write
+  a second version of something that exists.
+- Do not add an abstraction, layer, trait, service, queue, setting, dependency, or
+  test tooling that the story does not name, unless a requirement cannot be met
+  without it.
+- Do not build for a future need, or handle a case that cannot occur.
+- Do not refactor, rename, or clean up code that the story does not need changed.
+
+Before opening the PR, read the whole diff. For each addition, name the requirement
+that needs it. Remove every addition that has none. If a requirement seems to need
+more than a small change, stop and show the user why before building it.
+
 Use [raise-pr](../steps/raise-pr/SKILL.md) to push the implementation and
 open its PR. Honor explicit scope limits from the
 user. Use [close-story](../close-story/SKILL.md) when the user also asks
