@@ -7,6 +7,13 @@ description: Claim and implement a development story through opening its pull re
 
 Before following this skill, read and follow the [Assistant role](../../../docs/assistant-role.md).
 
+Then read and follow the [first-principles skill](../../first-principles/SKILL.md)
+for the project that the story affects. Do this before claiming the story or reading
+its code. Do not wait for the user to ask for it, and do not skip it because the
+story seems clear. If you already completed it for that project in this session, do
+not repeat it. Before the first edit, list the documents you read. If one that
+applies is missing from the list, read it first.
+
 Use [claim-story-for-implementation](../steps/claim-story-for-implementation/SKILL.md)
 to select or identify the story, verify its claim, and prepare or reuse its
 implementation worktrees.
