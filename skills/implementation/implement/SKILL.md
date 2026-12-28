@@ -53,8 +53,12 @@ story requires, with the smallest change that meets it.
 - Do not build for a future need, or handle a case that cannot occur.
 - Do not refactor, rename, or clean up code that the story does not need changed.
 
-Before opening the PR, read the whole diff. For each addition, name the requirement
-that needs it. Remove every addition that has none.
+Before the first edit, list every function, type, column, file, and test that you
+plan to add or change, each with the story requirement that needs it. Drop anything
+that has no requirement. Post the list and continue without waiting.
+
+Before opening the PR, compare the whole diff with the list. Remove anything that is
+not on it, or show the requirement that made it necessary.
 
 Work that the story names is settled, whatever its size. Build it without asking. If
 a requirement cannot be met without something that the story does not name, stop and
