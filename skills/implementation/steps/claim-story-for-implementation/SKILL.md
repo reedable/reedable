@@ -32,7 +32,9 @@ Read and follow the [Git worktree conventions](../../../../docs/git/git-worktree
    or ready to active using the project's documented mechanism, preserving the
    category path. Complete any
    required commit and push, then verify the claim. If the story is already active, verify
-   that the claim belongs to this work before resuming. If the claim push is
+   that the claim belongs to this work before resuming. When the user names an active
+   story to implement, the claim belongs to this work. Do not ask about it. Reuse its
+   branch and worktree as step 3 describes. If the claim push is
    rejected because the remote advanced, check whether the story is still
    eligible on the remote. If it is, reconcile the claim with the latest
    changes and retry. If someone else claimed it, back out your local claim
