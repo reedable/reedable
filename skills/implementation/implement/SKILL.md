@@ -55,10 +55,13 @@ story requires, with the smallest change that meets it.
 
 Before the first edit, list every function, type, column, file, and test that you
 plan to add or change, each with the story requirement that needs it. Drop anything
-that has no requirement. Post the list and continue without waiting.
+that has no requirement. Check each remaining item against the principles and
+architecture documents that you read, and change any item that violates one. Post the
+list and continue without waiting.
 
 Before opening the PR, compare the whole diff with the list. Remove anything that is
-not on it, or show the requirement that made it necessary.
+not on it, or show the requirement that made it necessary. Check the diff against the
+same documents, and fix every violation.
 
 Work that the story names is settled, whatever its size. Build it without asking. If
 a requirement cannot be met without something that the story does not name, stop and
