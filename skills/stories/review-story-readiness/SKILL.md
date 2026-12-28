@@ -25,7 +25,12 @@ Before following this skill, read and follow the [Assistant role](../../../docs/
    where the project adopts it. Ask for a verdict supported by file and line
    references, with concrete blockers distinguished from optional
    improvements. Keep the review read-only.
-4. Wait for the independent verdict and report it to the user. If delegation
-   is unavailable, report that the independent review could not run. Keep the
-   review results in the work report. Changes to the story or its status
-   require a separate request.
+4. Ask the reviewer to also report where an implementer would likely overstep the
+   boundaries that the first-principles documents set. For each place, ask for the
+   story line, the principle or rule, and what the implementer would likely do.
+   Keep this report separate from the readiness verdict. A story does not
+   restate principles, so a missing restatement is not a blocker.
+5. Wait for the independent verdict and the overstep report, and report both to
+   the user. If delegation is unavailable, report that the independent review
+   could not run. Keep the review results in the work report. Changes to the
+   story or its status require a separate request.
