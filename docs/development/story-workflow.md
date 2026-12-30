@@ -55,6 +55,8 @@ Transient task documents use these sections, in order:
   needed to understand the issue, reproduce it, or verify the fix. Include
   triggering inputs or URLs, fixtures, exact errors or prompts, observed
   behavior, and measurements or estimates with their conditions as applicable.
+- **Development style** — whether to develop the story agentically or by rapid
+  iteration, and why. See [Development style](#development-style).
 - **Sequencing** (optional) — the order in which related stories must land.
 - **Requirements** — the conditions the remaining work must satisfy.
 - **Tests** (when the story has test scripts) — for each script, where it goes in
@@ -78,6 +80,45 @@ reference also points to their source. Distinguish observed results from
 estimates and behavior that still needs verification.
 
 Keep transient tasks focused on remaining work. Do not include completed-work summaries, implementation history, or lists of resolved items. Remove work as it is completed. Lasting decisions and descriptions of implemented behavior belong in durable documentation.
+
+## Development style
+
+Every story recommends one of two styles, so that the user knows before
+implementation starts whether it needs their judgment along the way. The user can
+override the recommendation.
+
+- **Agentic** — the assistant implements the story through its pull request without
+  waiting for the user. Recommend it when tests, checks, and the requirements can
+  show that the work is right.
+- **Rapid iteration** — the assistant shows the user the running result early and
+  often, and adjusts it to their feedback. Recommend it when the result depends on
+  something only a person can judge, such as how an interaction feels.
+
+State the recommended style and the reason in a sentence or two. For rapid
+iteration, also list the **points to judge**. For each one, state:
+
+- the question the user will answer
+- the behavior to build first, so that there is something to see
+- how to bring that behavior up in the running product
+
+List only what the user has to see to judge. A decision that they can make without
+seeing the result belongs in the requirements before the story is ready.
+
+### Choosing the style
+
+The user chooses the style when implementation starts, as the
+[implement skill](../../skills/implementation/implement/SKILL.md) describes. Record
+the choice in this section, so that a later session does not ask again.
+
+When the user chooses agentic development for a story that recommends rapid
+iteration, every point to judge must be settled before the first edit. The user
+chooses one of these for each point:
+
+- **Decide now.** The user makes the product decision. Write it into
+  **Requirements** and remove the point.
+- **Hand over.** The assistant builds the behavior that the story says to build
+  first. Move the point to a [verification handoff](#verification-handoff), where the
+  user judges the finished result. The story stays active until they do.
 
 ## Story tests
 
@@ -134,6 +175,8 @@ conventions. A story does not restate principles, architecture documents, or
 conventions; do not treat an omitted restatement as a gap. Verify relevant
 claims against code. Resolve concrete blockers before declaring the story
 ready. When a decision belongs to the user, explain the evidence and options.
+A [point to judge](#development-style) that states the behavior to build first is not
+an unresolved decision and does not block readiness.
 
 Use [review-story-readiness](../../skills/stories/review-story-readiness/SKILL.md)
 for a requested independent review.
@@ -142,7 +185,8 @@ for a requested independent review.
 
 Verification accompanies implementation. Run every applicable check that can
 run in the available environment. When a required check depends on unavailable
-access, hardware, or a desktop session, record the outstanding verification in a
+access, hardware, or a desktop session, or when the user chose to
+[hand over a point to judge](#choosing-the-style), record the outstanding verification in a
 **Verification handoff** subsection under **Remaining work** in the original story.
 Add **Remaining work** if the story does not already have that section.
 
