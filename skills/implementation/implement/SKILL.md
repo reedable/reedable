@@ -18,6 +18,30 @@ Use [claim-story-for-implementation](../steps/claim-story-for-implementation/SKI
 to select or identify the story, verify its claim, and prepare or reuse its
 implementation worktrees.
 
+After the claim and before the first edit, settle the story's
+[development style](../../../docs/development/story-workflow.md#development-style). If
+the story has no such section, make the recommendation yourself as that document
+describes and add it to the story. If the user already chose a style, in their
+request or in the story, do not ask which style they want. Any points to judge must
+still be settled as below.
+
+- When the story recommends agentic development, say so in one line and continue
+  without waiting.
+- When it recommends rapid iteration, tell the user why, list the points to judge,
+  and ask which style they want. Wait for the answer.
+- When the user chooses agentic development over that recommendation, ask them to
+  decide now or hand over each point to judge, as
+  [Choosing the style](../../../docs/development/story-workflow.md#choosing-the-style)
+  describes. Do not decide for them. Update and publish the story before the first
+  edit.
+
+In rapid iteration, build the behavior that the story says to build first, then show
+the user how to see each point to judge in the running product. Adjust it to their
+feedback until they accept it. Write each answer into the story's requirements and
+remove the point. Open the PR only when no points remain, because it merges
+automatically. Use the [rapid-iteration skill](../../rapid-iteration/SKILL.md) when
+the user wants to try the branch together with others.
+
 Before editing, you must read and follow the project instructions and the
 architecture documentation that applies to the story in each implementation
 repository. Use each repository’s own architecture index to find the relevant
@@ -39,9 +63,9 @@ order before asking:
 Present the possible solutions without recommending one. This rule governs
 architecture questions in this skill.
 
-Once setup succeeds and you have read the required documentation, work through
-the story’s requirements in the verified worktrees without waiting for a
-separate instruction to begin.
+Once setup succeeds, the development style is settled, and you have read the
+required documentation, work through the story’s requirements in the verified
+worktrees without waiting for a separate instruction to begin.
 
 **Overengineering is prohibited, and there are no exceptions.** Build only what the
 story requires, with the smallest change that meets it.
